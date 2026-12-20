@@ -20,7 +20,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "piexif>=1.1", "python-pptx>=1.0"]
+dev = ["pytest>=8", "piexif>=1.1"]
 
 [project.scripts]
 onionleak = "onionleak.cli:main"
