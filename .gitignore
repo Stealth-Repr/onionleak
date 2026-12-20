@@ -14,3 +14,10 @@ __pycache__/
 /after.html
 /result.json
 /result.html
+
+# generated per-run lab artifacts (regenerate with lab/get-addresses.sh)
+lab/targets.txt
+lab/targets.local.txt
+lab/onionscan-baseline.log
+lab/example.html
+lab/example.json

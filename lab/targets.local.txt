@@ -1,3 +1,0 @@
-127.0.0.1:18081 svc-apache-leaky
-127.0.0.1:18082 svc-nginx-leaky
-127.0.0.1:18083 svc-hardened
