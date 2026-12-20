@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+.r1 {color: #f4005f; text-decoration-color: #f4005f; font-weight: bold}
+.r2 {color: #727272; text-decoration-color: #727272}
+.r3 {color: #98e024; text-decoration-color: #98e024}
+.r4 {font-weight: bold}
+.r5 {color: #f4005f; text-decoration-color: #f4005f}
+.r6 {color: #58d1eb; text-decoration-color: #58d1eb; font-weight: bold}
+.r7 {font-style: italic}
+.r8 {color: #c4c5b5; text-decoration-color: #c4c5b5; background-color: #d70000; font-weight: bold}
+.r9 {color: #ff8700; text-decoration-color: #ff8700}
+.r10 {color: #fd971f; text-decoration-color: #fd971f}
+.r11 {color: #58d1eb; text-decoration-color: #58d1eb}
+.r12 {color: #727272; text-decoration-color: #727272; font-style: italic}
+body {
+    color: #d9d9d9;
+    background-color: #0c0c0c;
+}
+</style>
+</head>
+<body>
+    <pre style="font-family:Menlo,'DejaVu Sans Mono',consolas,'Courier New',monospace"><code style="font-family:inherit">
+<span class="r1">  ___        _             _</span>
+<span class="r1"> / _ \ _ __ (_) ___  _ __ | |    ___  __ _| | __</span>
+<span class="r1">| | | | &#x27;_ \| |/ _ \| &#x27;_ \| |   / _ \/ _` | |/ /</span>
+<span class="r1">| |_| | | | | | (_) | | | | |__|  __/ (_| |   &lt;</span>
+<span class="r1"> \___/|_| |_|_|\___/|_| |_|_____\___|\__,_|_|\_\</span>
+  <span class="r2">information-disclosure scanner for Tor v3 onion services · v1.0.0</span>
+
+<span class="r3">✓</span> Tor SOCKS proxy at 127.0.0.1:9050: SOCKS5 proxy answered
+<span class="r2">scope: 3 target(s) · modules: status, headers, tracking, files, content · timeout 60s × 4 tries</span>
+<span class="r2">Authorised targets only: services you own or have written permission to test (PECA 2016). OnionLeak does not crawl and does not follow links to other services.</span>
+
+<span class="r4">svc-apache-leaky</span>  <span class="r2">http://tp4excjzuxc444gs6clr4ylanii4kp4tggqap4zjuh72ukdu3r5nwsad.onion</span> <span class="r5">────────────────────────────────────────────────────────────────────────</span>
+  <span class="r2">tor   </span> <span class="r3">200</span>   9.7s  /
+<span class="r6">▸ status</span>
+  <span class="r2">tor   </span> <span class="r3">200</span>   0.8s  /server-status
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.9s  /onionleak-7255c648d351
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.8s  /server-info
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.7s  /nginx-status
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.8s  /nginx_status
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.7s  /stub_status
+<span class="r6">▸ headers</span>
+<span class="r6">▸ tracking</span>
+  <span class="r2">tor   </span> <span class="r3">200</span>   1.1s  /services.html
+  <span class="r2">tor   </span> <span class="r3">200</span>   0.9s  /about.html
+  <span class="r2">tor   </span> <span class="r3">200</span>   0.7s  /contact.html
+<span class="r6">▸ files</span>
+  <span class="r2">tor   </span> <span class="r3">200</span>   0.7s  /.git/HEAD
+  <span class="r2">tor   </span> <span class="r3">200</span>   1.1s  /.git/config
+  <span class="r2">tor   </span> <span class="r3">200</span>   0.8s  /.git/logs/HEAD
+  <span class="r2">tor   </span> <span class="r2">404</span>   1.5s  /.env
+  <span class="r2">tor   </span> <span class="r2">404</span>   1.2s  /backup.zip
+  <span class="r2">tor   </span> <span class="r2">404</span>   1.5s  /backup.tar.gz
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.8s  /backup.sql
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.7s  /db.sql
+  <span class="r2">tor   </span> <span class="r2">404</span>   1.1s  /site.zip
+  <span class="r2">tor   </span> <span class="r2">404</span>   1.1s  /www.zip
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.8s  /backup.tar
+  <span class="r2">tor   </span> <span class="r2">403</span>   0.7s  /.htpasswd
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.7s  /phpinfo.php
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.7s  /.svn/wc.db
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.8s  /.hg/hgrc
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.7s  /.DS_Store
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.7s  /robots.txt
+  <span class="r2">tor   </span> <span class="r3">200</span>   0.7s  /
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.7s  /uploads/
+  <span class="r2">tor   </span> <span class="r2">404</span>   1.2s  /files/
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.9s  /images/
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.7s  /img/
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.7s  /backup/
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.7s  /backups/
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.7s  /static/
+  <span class="r2">tor   </span> <span class="r2">403</span>   0.7s  /assets/
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.7s  /logs/
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.8s  /old/
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.7s  /tmp/
+  <span class="r2">tor   </span> <span class="r2">403</span>   0.7s  /assets/img/
+<span class="r6">▸ content</span>
+  <span class="r2">tor   </span> <span class="r3">200</span>   1.1s  /assets/img/warehouse.jpg
+  <span class="r2">tor   </span> <span class="r3">200</span>   0.7s  /favicon.ico
+<span class="r4">svc-nginx-leaky</span>  <span class="r2">http://bh2n34w2cbl44o7h4n566b3kafgrr57cdbebsecvoirz7m3c6dqpnzad.onion</span> <span class="r5">─────────────────────────────────────────────────────────────────────────</span>
+  <span class="r2">tor   </span> <span class="r3">200</span>  20.1s  /
+<span class="r6">▸ status</span>
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.7s  /server-status
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.8s  /server-info
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.9s  /nginx-status
+  <span class="r2">tor   </span> <span class="r3">200</span>   0.8s  /nginx_status
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.8s  /onionleak-a868bc56da74
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.8s  /stub_status
+<span class="r6">▸ headers</span>
+<span class="r6">▸ tracking</span>
+  <span class="r2">tor   </span> <span class="r3">200</span>   1.0s  /services.html
+  <span class="r2">tor   </span> <span class="r3">200</span>   0.8s  /about.html
+  <span class="r2">tor   </span> <span class="r3">200</span>   1.8s  /contact.html
+<span class="r6">▸ files</span>
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.8s  /.git/HEAD
+  <span class="r2">tor   </span> <span class="r3">200</span>   1.0s  /.env
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.8s  /backup.zip
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.8s  /backup.tar.gz
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.8s  /backup.sql
+  <span class="r2">tor   </span> <span class="r2">404</span>   1.6s  /db.sql
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.8s  /site.zip
+  <span class="r2">tor   </span> <span class="r2">404</span>   1.0s  /www.zip
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.8s  /backup.tar
+  <span class="r2">tor   </span> <span class="r2">404</span>   1.2s  /.htpasswd
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.8s  /phpinfo.php
+  <span class="r2">tor   </span> <span class="r2">404</span>   1.3s  /.svn/wc.db
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.8s  /.hg/hgrc
+  <span class="r2">tor   </span> <span class="r2">404</span>   2.4s  /.DS_Store
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.8s  /robots.txt
+  <span class="r2">tor   </span> <span class="r3">200</span>   1.0s  /
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.8s  /uploads/
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.8s  /files/
+  <span class="r2">tor   </span> <span class="r2">404</span>   1.1s  /images/
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.8s  /img/
+  <span class="r2">tor   </span> <span class="r2">404</span>   1.0s  /backup/
+  <span class="r2">tor   </span> <span class="r2">404</span>   1.2s  /backups/
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.8s  /static/
+  <span class="r2">tor   </span> <span class="r2">403</span>   0.8s  /assets/
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.9s  /logs/
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.8s  /old/
+  <span class="r2">tor   </span> <span class="r2">404</span>   1.0s  /tmp/
+  <span class="r2">tor   </span> <span class="r2">403</span>   0.9s  /assets/img/
+<span class="r6">▸ content</span>
+  <span class="r2">tor   </span> <span class="r3">200</span>   1.7s  /assets/img/warehouse.jpg
+  <span class="r2">tor   </span> <span class="r3">200</span>   0.8s  /favicon.ico
+<span class="r4">svc-hardened</span>  <span class="r2">http://zeq4nw5whlvmvvn7xylklgnpu2tgvwdh7p6cb5up72mghp7xgxshf3qd.onion</span> <span class="r5">────────────────────────────────────────────────────────────────────────────</span>
+  <span class="r2">tor   </span> <span class="r3">200</span>  10.9s  /
+<span class="r6">▸ status</span>
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.9s  /server-status
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.9s  /server-info
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.8s  /nginx-status
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.9s  /nginx_status
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.8s  /stub_status
+<span class="r6">▸ headers</span>
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.9s  /onionleak-989a4b1fd62a
+<span class="r6">▸ tracking</span>
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.8s  /services.html
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.8s  /about.html
+  <span class="r2">tor   </span> <span class="r2">404</span>   1.5s  /contact.html
+<span class="r6">▸ files</span>
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.9s  /.git/HEAD
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.9s  /.env
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.8s  /backup.zip
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.9s  /backup.tar.gz
+  <span class="r2">tor   </span> <span class="r2">404</span>   1.4s  /backup.sql
+  <span class="r2">tor   </span> <span class="r2">404</span>   1.1s  /db.sql
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.8s  /site.zip
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.8s  /www.zip
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.8s  /backup.tar
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.8s  /.htpasswd
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.9s  /phpinfo.php
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.9s  /.svn/wc.db
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.9s  /.hg/hgrc
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.8s  /.DS_Store
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.8s  /robots.txt
+  <span class="r2">tor   </span> <span class="r3">200</span>   0.8s  /
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.9s  /uploads/
+  <span class="r2">tor   </span> <span class="r2">404</span>   1.1s  /files/
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.8s  /images/
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.8s  /img/
+  <span class="r2">tor   </span> <span class="r2">404</span>   1.1s  /backup/
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.9s  /backups/
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.9s  /static/
+  <span class="r2">tor   </span> <span class="r2">403</span>   0.9s  /assets/
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.9s  /logs/
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.8s  /old/
+  <span class="r2">tor   </span> <span class="r2">404</span>   0.8s  /tmp/
+  <span class="r2">tor   </span> <span class="r2">403</span>   0.8s  /assets/img/
+<span class="r6">▸ content</span>
+  <span class="r2">tor   </span> <span class="r3">200</span>   1.3s  /assets/img/cover.jpg
+  <span class="r2">tor   </span> <span class="r3">200</span>   1.1s  /favicon.ico
+<span class="r2">looked up 2 disclosed version(s) against the NVD (direct connection, not through Tor; this is OnionLeak&#x27;s own research query, not a probe of the target)</span>
+
+<span class="r7">svc-apache-leaky discloses information that can unmask its real infrastructure through 4 independent channels: exposed files, its server-status page, page </span>
+<span class="r7">content or image metadata, its response headers. The single most severe issue is &quot;Exposed .git repository&quot; (critical, CVSS 9.1). It is also linked to </span>
+<span class="r7">svc-nginx-leaky with 98% evidence strength, indicating a shared operator.</span>
+<span class="r4">svc-apache-leaky  </span><span class="r1">exposure 100/100  [Critical]</span>                                                                                                                  
+╭──────────┬────────────────────────────────────────────────────────────────────┬──────────────────────────────────────────────────────────────────────────────╮
+│<span class="r4"> Sev      </span>│<span class="r4"> Finding                                                            </span>│<span class="r4"> Evidence                                                                     </span>│
+├──────────┼────────────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────────────────────────┤
+│ <span class="r8">CRITICAL</span> │ Exposed .git repository                                            │ /.git/HEAD → ref: refs/heads/main <span class="r2">(+5 lines)</span>                                 │
+│ <span class="r1">HIGH    </span> │ Image contains GPS coordinates (EXIF)                              │ /assets/img/warehouse.jpg: GPS 48.8584, 2.2945 (Canon EOS 250D · 2026:03:14  │
+│          │                                                                    │ 09:12:44)                                                                    │
+│ <span class="r1">HIGH    </span> │ Public IP address leaked on status page                            │ 203.0.113.10   «| 203.0.113.10 | http/1.1 | portal.northwind-demo.net:80 |   │
+│          │                                                                    │ GET /index.html                                                              │
+│ <span class="r9">MEDIUM  </span> │ Exact software version disclosed <span class="r1">CVE-2023-43622</span> <span class="r2">(CVSS 7.5) +2 more</span> │ Server: Apache/2.4.58 (Ubuntu)                                               │
+│ <span class="r9">MEDIUM  </span> │ Real hostname leaked on status page <span class="r10">(needs validation)</span>             │ portal.northwind-demo.net   «| 203.0.113.10 | http/1.1 |                     │
+│          │                                                                    │ portal.northwind-demo.net:80 | GE                                            │
+│ <span class="r10">LOW     </span> │ Server status page exposed                                         │ Apache page reachable at /server-status (HTTP 200)                           │
+│ <span class="r10">LOW     </span> │ Virtual host name on status page <span class="r10">(likely internal)</span>                 │ site2.com   «| 127.0.0.1 | http/1.1 | site2.com:80 | GET /about.html         │
+│          │                                                                    │ HTTP/1.1 |»                                                                  │
+│ <span class="r10">LOW     </span> │ Virtual host name on status page <span class="r10">(likely internal)</span>                 │ site1.com   «| 127.0.0.1 | http/1.1 | site1.com:80 | GET /services.html      │
+│          │                                                                    │ HTTP/1.1 |»                                                                  │
+│ <span class="r11">INFO    </span> │ Services appear to share an operator                               │ Likely the same operator as: svc-nginx-leaky <span class="r2">(+2 lines)</span>                      │
+│ <span class="r11">INFO    </span> │ Private/loopback address on status page                            │ 172.19.0.2   «Apache Server Status for                                       │
+│          │                                                                    │ tp4excjzuxc444gs6clr4ylanii4kp4tggqap4zjuh72ukdu3r5                          │
+│ <span class="r11">INFO    </span> │ Private/loopback address on status page                            │ 127.0.0.1   «| 127.0.0.1 | http/1.1 | | |»                                   │
+│ <span class="r11">INFO    </span> │ Private/loopback address on status page                            │ 172.19.0.5   «| 172.19.0.5 | http/1.1 | portal.northwind-demo.net:80 | GET / │
+│          │                                                                    │ HTTP/1.1 |»                                                                  │
+╰──────────┴────────────────────────────────────────────────────────────────────┴──────────────────────────────────────────────────────────────────────────────╯
+
+<span class="r7">svc-nginx-leaky discloses information that can unmask its real infrastructure through 5 independent channels: exposed files, shared analytics/advertising </span>
+<span class="r7">identifiers, page content or image metadata, its response headers, its server-status page. The single most severe issue is &quot;Exposed .env file with configuration</span>
+<span class="r7">secrets&quot; (critical, CVSS 9.1). It is also linked to svc-apache-leaky with 98% evidence strength, indicating a shared operator.</span>
+<span class="r4">svc-nginx-leaky  </span><span class="r1">exposure 100/100  [Critical]</span>                                                                                                                   
+╭──────────┬────────────────────────────────────────────────────────────────────┬──────────────────────────────────────────────────────────────────────────────╮
+│<span class="r4"> Sev      </span>│<span class="r4"> Finding                                                            </span>│<span class="r4"> Evidence                                                                     </span>│
+├──────────┼────────────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────────────────────────┤
+│ <span class="r8">CRITICAL</span> │ Exposed .env file with configuration secrets                       │ 8 variables exposed (values masked): <span class="r2">(+8 lines)</span>                              │
+│ <span class="r1">HIGH    </span> │ Google AdSense publisher ID links this service to a payout account │ Google AdSense ID ca-pub-1234567890123456   «&lt;script async                   │
+│          │                                                                    │ src=&quot;https://pagead2.googlesynd                                              │
+│ <span class="r1">HIGH    </span> │ Google Analytics 4 ID links this service to a clearnet account     │ Google Analytics 4 ID G-LAB0DEMO42   «&lt;script async                          │
+│          │                                                                    │ src=&quot;https://www.googletagmanager.com/                                       │
+│ <span class="r9">MEDIUM  </span> │ Bitcoin address published                                          │ 1PNzsKuAbjzFX12wNenESW5bVaCnSc5Noa   «&lt;footer&gt;© 2026 Northwind Courier. All  │
+│          │                                                                    │ rights reserve                                                               │
+│ <span class="r9">MEDIUM  </span> │ Exact software version disclosed <span class="r2">(no CVE match)</span>                    │ Server: nginx/1.27.5                                                         │
+│ <span class="r10">LOW     </span> │ Server status page exposed                                         │ Nginx stub_status page reachable at /nginx_status (HTTP 200)                 │
+│ <span class="r11">INFO    </span> │ Services appear to share an operator                               │ Likely the same operator as: svc-apache-leaky <span class="r2">(+2 lines)</span>                     │
+╰──────────┴────────────────────────────────────────────────────────────────────┴──────────────────────────────────────────────────────────────────────────────╯
+
+<span class="r12">svc-hardened shows no confirmed information disclosure.</span>
+<span class="r4">svc-hardened  </span><span class="r3">exposure 0/100  [Clean]</span>                                                                                                                           
+╭──────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────────────╮
+│<span class="r4"> Sev              </span>│<span class="r4"> Finding                                                                                     </span>│<span class="r4"> Evidence                                    </span>│
+├──────────────────┼─────────────────────────────────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────┤
+│ <span class="r11">INFO            </span> │ Server product name disclosed                                                               │ Server: nginx                               │
+╰──────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────┴─────────────────────────────────────────────╯
+<span class="r4">executive summary</span> <span class="r5">──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────</span>
+3 service(s) were assessed; 2 disclosed information above Info level and 1 showed none. The highest-exposure service is svc-apache-leaky (score 100/100, 
+Critical). 2 of the assessed services appear to share an operator (svc-apache-leaky, svc-nginx-leaky). 2 critical-severity finding(s) require immediate 
+remediation.
+<span class="r4">operator correlation</span> <span class="r5">───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────</span>
+<span class="r10">╭────────────────────────────────────────────────────────────────── likely the same operator ──────────────────────────────────────────────────────────────────╮</span>
+<span class="r10">│</span> <span class="r4">svc-apache-leaky ⟷ svc-nginx-leaky</span>                                                                                                                           <span class="r10">│</span>
+<span class="r10">│</span> shared favicon hash: 264287319                                                                                                                               <span class="r10">│</span>
+<span class="r10">│</span> page source 98% similar (threshold 90%)                                                                                                                      <span class="r10">│</span>
+<span class="r10">╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯</span>
+<span class="r4">summary</span> <span class="r5">────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────</span>
+                                                                         
+ <span class="r4"> Service          </span> <span class="r4"> State   </span> <span class="r4">          Score </span> <span class="r4"> Crit </span> <span class="r4"> High </span> <span class="r4"> Med </span> <span class="r4"> Low </span> 
+ ─────────────────────────────────────────────────────────────────────── 
+  svc-apache-leaky   scanned   <span class="r1">100 ██████████</span>      1      2     2     3  
+  svc-nginx-leaky    scanned   <span class="r1">100 ██████████</span>      1      2     2     1  
+  svc-hardened       scanned   <span class="r3">             0</span>      0      0     0     0  
+                                                                         
+<span class="r4">evaluation vs ground truth</span> <span class="r5">─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────</span>
+                                                                                                       
+ <span class="r4"> # </span> <span class="r4"> Criterion                           </span> <span class="r4"> Target                             </span> <span class="r4"> Result        </span> <span class="r4">      </span> 
+ ───────────────────────────────────────────────────────────────────────────────────────────────────── 
+  1   v3 compatibility                      3 of 3 scanned (OnionScan: 0 of 3)   3 of 3          <span class="r3">PASS</span>  
+  2   Detection rate (recall)               ≥ 8 of 9 planted leaks               9 of 9 (100%)   <span class="r3">PASS</span>  
+  3   False positives on hardened service   0 findings above Info                0               <span class="r3">PASS</span>  
+  4   Virtual-host filtering                site1.com / site2.com downgraded     downgraded      <span class="r3">PASS</span>  
+  5   Correlation                           grouped, similarity ≥ 0.9            grouped         <span class="r3">PASS</span>  
+                                                                                                       
+TP 10  TN 2  FP 0  FN 0
+  <span class="r2">history (3 run(s)):</span> █▃█  100 -&gt; 35 -&gt; 100
+  <span class="r2">history (3 run(s)):</span> █▆█  100 -&gt; 70 -&gt; 100
+  <span class="r2">history (3 run(s)):</span> ▁▁▁  0 -&gt; 0 -&gt; 0
+
+<span class="r3">✓</span> wrote <span class="r4">report.json</span> and <span class="r4">report.html</span>
+</code></pre>
+</body>
+</html>

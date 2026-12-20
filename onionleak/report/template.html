@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OnionLeak report · {{ r.generated[:10] }}</title>
+<style>
+:root{
+  --bg:#0b0d17;--panel:#131627;--panel2:#191d33;--line:#262b47;--text:#e6e8f5;--mute:#8b91b3;
+  --accent:#a78bfa;--accent2:#34d399;
+  --critical:#e11d48;--high:#f87171;--medium:#fb923c;--low:#fbbf24;--info:#60a5fa;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#2a1f55 0,transparent 60%),var(--bg);
+  color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:1120px;margin:0 auto;padding:32px 22px 80px}
+header.top{display:flex;gap:18px;align-items:center;margin-bottom:26px}
+.logo{width:58px;height:58px;flex:none}
+h1{margin:0;font-size:30px;letter-spacing:-.5px}
+h1 span{color:var(--accent)}
+.sub{color:var(--mute);font-size:13px}
+h2{margin:44px 0 14px;font-size:20px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:6px;height:20px;border-radius:3px;background:linear-gradient(var(--accent),var(--accent2))}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.tile b{display:block;font-size:30px;line-height:1.1}
+.tile small{color:var(--mute)}
+.tile.c b{color:var(--critical)}.tile.h b{color:var(--high)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;gap:16px;align-items:center}
+.card h3{margin:0 0 2px;font-size:17px}
+.card .addr{font:12px var(--mono);color:var(--mute);word-break:break-all}
+.gauge{width:104px;height:104px;flex:none}
+.g-num{fill:var(--text);font:700 26px system-ui}.g-sub{fill:var(--mute);font:10px system-ui}
+.band{display:inline-block;margin:6px 0;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;background:#232845}
+.band.Clean{background:#12372c;color:#6ee7b7}.band.Low{background:#3b3414;color:var(--low)}
+.band.Moderate{background:#3d2a14;color:var(--medium)}.band.High{background:#401c1f;color:var(--high)}
+.band.Critical{background:#4c0f20;color:#fda4af}
+.bar{display:flex;height:8px;border-radius:5px;overflow:hidden;background:#232845;margin-top:8px;min-width:150px}
+.bar i{display:block;height:100%}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:6px}
+.badge{display:inline-block;padding:1px 9px;border-radius:6px;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#0b0d17}
+.badge.critical{background:var(--critical);color:#fff}.badge.high{background:var(--high)}
+.badge.medium{background:var(--medium)}.badge.low{background:var(--low)}.badge.info{background:var(--info)}
+.svc{background:var(--panel);border:1px solid var(--line);border-radius:18px;margin:18px 0;overflow:hidden}
+.svc>.head{display:flex;gap:18px;align-items:center;padding:18px 22px;background:var(--panel2);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.svc>.head .gauge{width:84px;height:84px}
+.svc>.head h3{margin:0;font-size:20px}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.chip{font:12px var(--mono);background:#232845;border-radius:6px;padding:2px 8px;color:#c4c8e4}
+.body{padding:8px 22px 18px}
+.notice{margin:14px 0;padding:10px 14px;border-radius:10px;background:#3d2a14;border:1px solid #5c3d17;color:#fcd9a8;font-size:13px}
+.notice.bad{background:#401c1f;border-color:#6a2a2f;color:#fecaca}
+.filters{display:flex;gap:8px;margin:14px 0 4px;flex-wrap:wrap}
+.filters button{background:#1d2140;border:1px solid var(--line);color:var(--text);border-radius:99px;padding:3px 13px;cursor:pointer;font-size:12px}
+.filters button.on{background:var(--accent);color:#120c2b;border-color:var(--accent);font-weight:700}
+details.f{border:1px solid var(--line);border-left:4px solid var(--info);border-radius:10px;margin:9px 0;background:#10132200}
+details.f.critical{border-left-color:var(--critical)}details.f.high{border-left-color:var(--high)}
+details.f.medium{border-left-color:var(--medium)}details.f.low{border-left-color:var(--low)}
+details.f summary{cursor:pointer;padding:10px 14px;display:flex;gap:10px;align-items:center;list-style:none}
+details.f summary::-webkit-details-marker{display:none}
+details.f summary .t{flex:1;font-weight:600}
+details.f summary .cv{font:12px var(--mono);color:var(--mute)}
+.fb{padding:2px 16px 14px;border-top:1px dashed var(--line)}
+.fb h5{margin:12px 0 4px;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--mute)}
+pre{margin:0;padding:10px 12px;background:#0a0c16;border:1px solid var(--line);border-radius:8px;overflow:auto;font:12.5px/1.5 var(--mono);white-space:pre-wrap;word-break:break-word;color:#d7dbf5}
+.fix{background:#0f2a22;border:1px solid #1d4d3d;border-radius:8px;padding:9px 12px;color:#c9f5e4}
+.tag{font-size:11px;padding:1px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
+.tag.warn{color:var(--medium);border-color:#5c3d17}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.8px}
+.mono{font-family:var(--mono)}
+.pass{color:#6ee7b7;font-weight:700}.fail{color:var(--high);font-weight:700}
+.res{display:inline-block;min-width:30px;text-align:center;border-radius:6px;font-weight:700;font-size:12px;padding:1px 6px}
+.res.TP,.res.TN{background:#12372c;color:#6ee7b7}.res.FP,.res.FN{background:#401c1f;color:var(--high)}
+.timeline{display:grid;grid-template-columns:minmax(0,1fr) 70px 160px;gap:4px 12px;font:12px var(--mono);align-items:center}
+.timeline .u{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#c4c8e4}
+.tl{height:7px;border-radius:4px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.cluster{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:10px 0}
+.nodes{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.node{background:#232845;border:1px solid var(--accent);border-radius:10px;padding:5px 12px;font-weight:600}
+.link{color:var(--accent);font-size:20px}
+.delta{display:flex;gap:10px;align-items:center;font-size:22px;font-weight:700}
+.delta .a{color:var(--high)}.delta .b{color:#6ee7b7}
+.foot{margin-top:50px;color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);padding-top:16px}
+.exec{margin-top:10px;padding:12px 16px;background:#161a30;border-left:3px solid var(--accent);border-radius:8px;font-size:14px;color:#d7dbf5;max-width:900px}
+.hist{display:flex;gap:12px;align-items:center;padding:6px 10px;background:#161a30;border-radius:8px;width:fit-content}
+.conf-bar{display:inline-block;width:46px;height:5px;border-radius:3px;background:#2a2f45;vertical-align:middle;margin-left:6px;overflow:hidden}
+.conf-bar i{display:block;height:100%;background:var(--accent)}
+@media print{body{background:#fff;color:#000}.svc,.card,.tile{border-color:#ccc}}
+</style>
+</head>
+<body><div class="wrap">
+
+<header class="top">
+  <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+    <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#34d399"/></linearGradient></defs>
+    <path d="M32 6c3 8 14 12 14 27a14 14 0 0 1-28 0C18 18 29 14 32 6z" fill="none" stroke="url(#lg)" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M32 14c1.5 6 7 9 7 19a7 7 0 0 1-14 0c0-10 5.500-13 7-19z" fill="none" stroke="url(#lg)" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="32" cy="38" r="3" fill="#34d399"/>
+    <path d="M44 48l12 10" stroke="#f87171" stroke-width="4" stroke-linecap="round"/><circle cx="41" cy="45" r="6" fill="none" stroke="#f87171" stroke-width="3.500"/>
+  </svg>
+  <div>
+    <h1>Onion<span>Leak</span> <small style="font-size:14px;color:var(--mute);font-weight:400">v{{ r.version }}</small></h1>
+    <div class="sub">Information-disclosure &amp; attack-surface report · generated {{ r.generated }} · {{ r.duration_s }} s · proxy {{ r.proxy }}</div>
+  {% if r.executive_summary %}<div class="exec">{{ r.executive_summary }}</div>{% endif %}
+  </div>
+</header>
+
+<div class="blk" id="overview">
+<div class="tiles">
+  <div class="tile"><b>{{ r.summary.scanned }}<small style="font-size:16px"> / {{ r.summary.targets }}</small></b><small>services scanned</small></div>
+  <div class="tile c"><b>{{ r.summary.findings.critical }}</b><small>critical findings</small></div>
+  <div class="tile h"><b>{{ r.summary.findings.high }}</b><small>high findings</small></div>
+  <div class="tile"><b>{{ r.summary.findings.medium }}</b><small>medium</small></div>
+  <div class="tile"><b>{{ r.summary.findings.low }}</b><small>low</small></div>
+  <div class="tile"><b>{{ r.summary.max_score }}</b><small>highest exposure score</small></div>
+</div>
+
+<h2>Services</h2>
+<div class="grid">
+{% for t in r.targets %}
+  <a class="card" href="#svc-{{ loop.index }}" style="text-decoration:none;color:inherit">
+    {% if t.state == 'scanned' %}{{ gauge(t.score) }}{% else %}<div class="gauge" style="display:grid;place-items:center;font-size:34px;color:var(--mute)">∅</div>{% endif %}
+    <div style="min-width:0;flex:1">
+      <h3>{{ t.label or (t.address|short(24)) }}</h3>
+      <div class="addr">{{ t.address|short(38) }}</div>
+      {% if t.state == 'scanned' %}
+        <span class="band {{ t.band }}">{{ t.band }} exposure</span>
+        {% set n = t.findings|length %}
+        <div class="bar">{% for s in sev_order %}{% set c = t.findings|selectattr('severity','equalto',s)|list|length %}{% if c and s != 'info' %}<i style="width:{{ c * 100 / n }}%;background:var(--{{ s }})"></i>{% endif %}{% endfor %}</div>
+        <div class="legend">{% for s in sev_order %}{% set c = t.findings|selectattr('severity','equalto',s)|list|length %}{% if c %}<span><b style="color:var(--{{ s }})">{{ c }}</b> {{ s }}</span>{% endif %}{% endfor %}</div>
+      {% else %}<span class="band">{{ t.state }}</span><div class="sub">{{ t.error }}</div>{% endif %}
+    </div>
+  </a>
+{% endfor %}
+</div>
+
+{% if r.clusters %}
+<h2>Operator correlation</h2>
+{% for c in r.clusters %}
+<div class="cluster">
+  <div class="nodes">{% for m in c.members %}<span class="node">{{ m }}</span>{% if not loop.last %}<span class="link">⟷</span>{% endif %}{% endfor %}
+    <span class="tag warn">likely the same operator</span></div>
+  <ul style="margin:6px 0 0;padding-left:20px;color:#c4c8e4">{% for why in c.reasons %}<li>{{ why }}</li>{% endfor %}</ul>
+</div>
+{% endfor %}
+{% endif %}
+
+</div>
+{% if cmp %}
+<div class="blk" id="cmpsec">
+<h2>Fix &amp; re-scan</h2>
+<p class="sub">Comparison against the earlier scan ({{ cmp.before_time }}).</p>
+{% for s in cmp.services %}
+<div class="cluster">
+  <div class="delta"><span>{{ s.name }}</span><span class="a">{{ s.before }}</span><span class="link">→</span><span class="b">{{ s.after }}</span><span class="sub" style="font-weight:400">exposure score</span></div>
+  {% if s.fixed %}<h5 style="margin:12px 0 4px" class="sub">RESOLVED</h5><ul style="margin:0;padding-left:20px">{% for f in s.fixed %}<li><span class="badge {{ f.severity }}">{{ f.severity }}</span> {{ f.title }}</li>{% endfor %}</ul>{% endif %}
+  {% if s.new %}<h5 style="margin:12px 0 4px" class="sub">NEW</h5><ul style="margin:0;padding-left:20px">{% for f in s.new %}<li><span class="badge {{ f.severity }}">{{ f.severity }}</span> {{ f.title }}</li>{% endfor %}</ul>{% endif %}
+  <div class="sub" style="margin-top:8px">{{ s.remaining }} finding(s) unchanged.</div>
+</div>
+{% endfor %}
+</div>
+{% endif %}
+
+<h2 class="blk" id="findh">Findings by service</h2>
+{% for t in r.targets %}
+<section class="svc blk" id="svc-{{ loop.index }}">
+  <div class="head">
+    {% if t.state == 'scanned' %}{{ gauge(t.score) }}{% endif %}
+    <div style="flex:1;min-width:240px">
+      <h3>{{ t.label or t.address }}</h3>
+      <div class="meta">
+        <span class="chip">{{ t.base_url }}</span>
+        <span class="chip">{{ t.kind }}</span>
+        {% if t.state == 'scanned' %}<span class="chip">{{ t.requests|length }} requests · {{ t.duration }} s</span>{% endif %}
+        {% for k, v in t.fingerprint.items() %}<span class="chip">{{ k }}: {{ v|short(40) }}</span>{% endfor %}
+      </div>
+    </div>
+    {% if t.state == 'scanned' %}<span class="band {{ t.band }}">{{ t.band }} exposure</span>{% endif %}
+  </div>
+  {% if t.narrative %}<div class="body" style="padding-bottom:0"><p style="font-size:13.5px;color:#c4c8e4;font-style:italic">{{ t.narrative }}</p></div>{% endif %}
+  {% set h = history.get(t.label or t.address) %}
+  {% if h %}<div class="body" style="padding-top:0"><div class="hist">
+    <span style="font-size:20px;letter-spacing:1px">{{ h.spark }}</span>
+    <span class="sub mono">{{ h.points|map(attribute='score')|join(' → ') }} across {{ h.points|length }} scans</span>
+  </div></div>{% endif %}
+  <div class="body">
+  {% if t.state != 'scanned' %}
+    <div class="notice bad"><b>{{ t.state|capitalize }}.</b> {{ t.error }}. <b>This is not a clean result</b>: nothing was tested.</div>
+  {% else %}
+    {% if t.incomplete %}<div class="notice"><b>Incomplete scan.</b> These probes timed out through Tor, so a leak behind them cannot be ruled out: <span class="mono">{{ t.incomplete|join(', ') }}</span>. Re-run the scan.</div>{% endif %}
+    {% set shown = t.findings %}
+    {% if not shown|selectattr('severity','ne','info')|list %}
+      <div class="notice" style="background:#12372c;border-color:#1d4d3d;color:#c9f5e4"><b>No findings above Info.</b> Every enabled check ran and nothing leaked.</div>
+    {% endif %}
+    <div class="filters" data-for="f{{ loop.index }}">
+      <button class="on" data-s="all">All {{ shown|length }}</button>
+      {% for s in sev_order %}{% set c = shown|selectattr('severity','equalto',s)|list|length %}{% if c %}<button data-s="{{ s }}">{{ s|capitalize }} {{ c }}</button>{% endif %}{% endfor %}
+    </div>
+    <div id="f{{ loop.index }}">
+    {% for f in shown %}
+      <details class="f {{ f.severity }}" data-s="{{ f.severity }}" {% if f.severity in ('critical','high') or f.detail.cves %}open{% endif %}>
+        <summary><span class="badge {{ f.severity }}">{{ f.severity }}</span><span class="t">{{ f.title }}</span>
+          {% if f.confidence != 'confirmed' %}<span class="tag warn">{{ f.confidence|replace('-', ' ') }}</span>{% endif %}
+          <span class="cv">CVSS {{ '%.1f'|format(f.cvss) }}</span>
+          <span class="cv" title="display confidence, derived from validation tag">conf {{ f.confidence|confidence }}%<span class="conf-bar"><i style="width:{{ f.confidence|confidence }}%"></i></span></span></summary>
+        <div class="fb">
+          <h5>Evidence</h5><pre>{{ f.evidence }}</pre>
+          {% if f.detail.note %}<h5>Triage note</h5><div>{{ f.detail.note }}</div>{% endif %}
+          {% if f.detail.cves %}<h5>Known CVEs for this version (NVD, informational)</h5>
+            <table style="font-size:12px;margin:0"><tr><th>CVE</th><th>CVSS</th><th>Summary</th></tr>
+            {% for c in f.detail.cves %}<tr><td class="mono"><a href="https://nvd.nist.gov/vuln/detail/{{ c.id }}" target="_blank" rel="noopener">{{ c.id }}</a></td>
+              <td><span class="badge {{ c.severity if c.severity in sev_order else 'info' }}">{{ c.score }}</span></td><td>{{ c.summary }}</td></tr>{% endfor %}</table>
+          {% elif f.detail.cve_error %}<div class="tag warn">{{ f.detail.cve_error }}</div>{% endif %}
+          <h5>Fix</h5><div class="fix">{{ f.fix }}</div>
+          <h5>Reference</h5>
+          <div class="sub mono">{{ f.check }} · {{ f.cwe }} · {{ f.vector }}{% if f.url %} · {{ f.url|short(70) }}{% endif %}</div>
+        </div>
+      </details>
+    {% endfor %}
+    </div>
+
+    <details style="margin-top:16px"><summary class="sub" style="cursor:pointer">Request log ({{ t.requests|length }} requests, via {{ t.requests|map(attribute='via')|unique|join('/') }})</summary>
+      {% set mx = (t.requests|map(attribute='elapsed')|max) or 1 %}
+      <div class="timeline" style="margin-top:10px">
+      {% for q in t.requests %}
+        <div class="u" title="{{ q.url }}">{{ q.url|replace(t.base_url, '')|short(80) or '/' }}</div>
+        <div>{{ q.status or 'ERR' }}</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:{{ [q.elapsed * 100 / mx, 4]|max }}%"></div>{{ q.elapsed }}s{% if q.attempts > 1 %} ·{{ q.attempts }}×{% endif %}</div>
+      {% endfor %}
+      </div>
+    </details>
+  {% endif %}
+  </div>
+</section>
+{% endfor %}
+
+{% if ev %}
+<div class="blk" id="evalsec">
+<h2>Evaluation against ground truth</h2>
+<table>
+  <tr><th>#</th><th>Success criterion</th><th>Target</th><th>Result</th><th></th></tr>
+  {% for c in ev.criteria %}<tr><td>{{ c.n }}</td><td>{{ c.name }}</td><td>{{ c.target }}</td><td>{{ c.result }}</td>
+    <td class="{{ 'pass' if c.pass else 'fail' }}">{{ 'PASS' if c.pass else 'FAIL' }}</td></tr>{% endfor %}
+</table>
+<h2 style="margin-top:30px">Per-leak results</h2>
+<table>
+  <tr><th>Service</th><th>Planted leak / control</th><th>Expected</th><th></th><th>Note</th></tr>
+  {% for x in ev.rows %}<tr><td class="mono">{{ x.service }}</td><td>{{ x.item }}</td><td class="mono">{{ x.expected }}</td>
+    <td><span class="res {{ x.result }}">{{ x.result }}</span></td><td>{{ x.detail }}</td></tr>{% endfor %}
+</table>
+</div>
+{% endif %}
+
+<div class="foot blk" id="foot">
+  <b>Scope &amp; method.</b> {{ r.scope }} OnionLeak scans only the addresses it is given; it has no crawler and follows no links to other onion services.
+  Hostnames and IPs found on status pages are listed but never probed.
+  <b>Limits.</b> Default paths only; no JavaScript execution; HTTP on the given port only; a timeout is reported as incomplete, never as clean.
+  Severities follow the CY-443 weights (Critical 40 · High 25 · Medium 10 · Low 3 · Info 0, capped at 100); CVSS vectors are indicative.
+  Modules run: <span class="mono">{{ r.modules|join(', ') }}</span>.
+</div>
+</div>
+<script>
+(function(){var m=/[?&]show=([\w-]+)/.exec(location.search);
+ if(m)document.querySelectorAll('.blk').forEach(function(b){if(b.id!==m[1])b.style.display='none'});})();
+document.querySelectorAll('.filters').forEach(function(bar){
+  var list=document.getElementById(bar.dataset.for);
+  bar.addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    bar.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});
+    list.querySelectorAll('details.f').forEach(function(d){
+      d.style.display=(b.dataset.s==='all'||d.dataset.s===b.dataset.s)?'':'none';});
+  });
+});
+window.addEventListener('load',function(){document.documentElement.setAttribute('data-h',document.documentElement.scrollHeight)});
+</script>
+</body></html>

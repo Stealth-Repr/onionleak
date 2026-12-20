@@ -1,0 +1,8 @@
+APP_ENV=production
+APP_KEY=base64:DEMOdemoDEMOdemoDEMOdemoDEMOdemoDEMO=
+DB_HOST=10.0.4.12
+DB_DATABASE=courier
+DB_USERNAME=courier_app
+DB_PASSWORD=Demo-Password-Not-Real-1
+MAIL_PASSWORD=demo-mail-password-not-real
+API_TOKEN=demo-token-not-real

@@ -1,0 +1,26 @@
+<section id="limitations" class="light" data-transition="fade">
+<div class="presenter"><div class="who">Umar Farooq</div>PRESENTER</div>
+<div class="eyebrow"><span class="dot"></span>Part 2 &middot; Umar Farooq</div>
+<h2>Being honest about limits</h2>
+<div class="cards grid2" style="margin-top:52px">
+<div class="card">
+<h3>What it doesn't do (yet)</h3>
+<ul style="font-size:23px;line-height:1.9;padding-left:26px;margin:0">
+<li>Only default status/file paths are checked</li>
+<li>No JavaScript execution &mdash; runtime-only IDs are missed</li>
+<li>Discovered hostnames/IPs are listed but never probed &mdash; a hard scope rule</li>
+<li>CVE matching is a keyword search: a match is a lead, not proof; no match isn't proof of safety</li>
+</ul>
+</div>
+<div class="card">
+<h3>What's next</h3>
+<ul style="font-size:23px;line-height:1.9;padding-left:26px;margin:0">
+<li>SSH host-key &amp; TLS certificate reuse between onion and clearnet hosts</li>
+<li>Optional headless-browser mode for JavaScript-rendered content</li>
+<li>Wider authorized testing: bug-bounty / VDP programs, real deployments we own</li>
+</ul>
+</div>
+</div>
+<div class="footer"><span>OnionLeak &middot; Part 2 Umar Farooq</span><span>9 / 15</span></div>
+<aside>No tool is complete, and we'd rather say that plainly. We don't run JavaScript, we don't probe anything beyond the given address — that's a deliberate scope rule, not an oversight — and CVE matching by keyword search can under- or over-match, which we state explicitly in the report rather than hiding it. Next up: certificate and host-key reuse detection, and a headless-browser mode.</aside>
+</section>

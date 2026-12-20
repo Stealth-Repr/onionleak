@@ -1,0 +1,42 @@
+{
+  "description": "Planted leaks in the OnionLeak lab (all data is invented). 9 planted leaks, 1 false-positive trap, 1 hardened control, 1 correlation.",
+  "min_detections": 8,
+  "services": {
+    "svc-apache-leaky": {
+      "leaks": [
+        {"name": "1. mod_status exposes backend IP 203.0.113.10 and clearnet domain", "checks": ["status.public_ip", "status.domain"],
+         "why_missed": "Status page moved to a non-default path."},
+        {"name": "2. exposed /.git/ with developer email", "checks": ["files.git"]},
+        {"name": "3. Server: Apache/2.4.58 (Ubuntu) banner", "checks": ["headers.server_version"]},
+        {"name": "4. JPEG with EXIF GPS coordinates", "checks": ["content.exif_gps"]}
+      ],
+      "downgrade": [
+        {"name": "virtual hosts site1.com / site2.com (false-positive trap)", "check": "status.vhost", "max_severity": "low"}
+      ],
+      "allowed": ["status.page", "status.private_ip", "headers.os_hint"],
+      "max_unexpected_severity": "info"
+    },
+    "svc-nginx-leaky": {
+      "leaks": [
+        {"name": "1. stub_status on /nginx_status", "checks": ["status.page"]},
+        {"name": "2. Google Analytics G- ID + AdSense ca-pub- ID", "checks": ["tracking.ga4", "tracking.adsense"],
+         "why_missed": "IDs injected only by JavaScript at runtime."},
+        {"name": "3. /.env with fake credentials", "checks": ["files.env"]},
+        {"name": "4. Server: nginx/1.27.x version", "checks": ["headers.server_version"]},
+        {"name": "5. reused Bitcoin address", "checks": ["content.wallet_btc"]}
+      ],
+      "allowed": [],
+      "max_unexpected_severity": "info"
+    },
+    "svc-hardened": {
+      "leaks": [],
+      "expect_clean": true,
+      "max_unexpected_severity": "info"
+    }
+  },
+  "correlation": {
+    "name": "nginx-leaky page source copied from apache-leaky",
+    "members": ["svc-apache-leaky", "svc-nginx-leaky"],
+    "min_similarity": 0.9
+  }
+}

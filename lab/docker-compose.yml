@@ -1,0 +1,35 @@
+# OnionLeak lab: three real v3 onion services behind one Tor hidden-service container.
+# The web containers have NO published ports and sit on an internal (no-egress) network, so they can
+# only be reached through Tor. Everything planted is invented (RFC 5737 IPs, fake emails/wallet/creds).
+name: onionleak-lab
+services:
+  tor:
+    build: ./tor
+    restart: unless-stopped
+    volumes:
+      - tor-keys:/var/lib/tor        # persists the .onion addresses across restarts
+    networks: [lab, egress]
+    depends_on: [svc-apache-leaky, svc-nginx-leaky, svc-hardened]
+
+  svc-apache-leaky:
+    build: ./svc-apache-leaky
+    restart: unless-stopped
+    networks: [lab]
+
+  svc-nginx-leaky:
+    build: ./svc-nginx-leaky
+    restart: unless-stopped
+    networks: [lab]
+
+  svc-hardened:
+    build: ./svc-hardened
+    restart: unless-stopped
+    networks: [lab]
+
+networks:
+  lab:
+    internal: true                   # no route to the internet or the university network
+  egress: {}                         # only the Tor container uses it (outbound relay connections)
+
+volumes:
+  tor-keys:

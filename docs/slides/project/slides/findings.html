@@ -1,0 +1,23 @@
+<section id="findings" data-transition="fade">
+<div class="presenter"><div class="who">Awad Ahmed</div>PRESENTER</div>
+<div class="eyebrow"><span class="dot"></span>Part 3 &middot; Awad Ahmed</div>
+<h2>Real findings, on the live lab</h2>
+<div style="display:flex;gap:36px;margin-top:40px">
+<div style="flex:1;display:flex;flex-direction:column">
+<img class="shot" src="/_blob/f3ea87a3e81196c97ab7ce28fcf431d8" alt="HTML report findings table for svc-apache-leaky showing the exposed .git repository, EXIF GPS, and other findings" style="width:100%;height:580px;object-fit:contain;object-position:top;background:#11131f">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px">
+<h3 style="margin:0;font-size:24px">svc-apache-leaky</h3>
+<span class="badge crit">100 / 100 &middot; Critical</span>
+</div>
+</div>
+<div style="flex:1;display:flex;flex-direction:column">
+<img class="shot" src="/_blob/50d1c9962db859190310e3fbeb053274" alt="HTML report findings table for svc-nginx-leaky showing the exposed .env file, analytics IDs, and other findings" style="width:100%;height:580px;object-fit:contain;object-position:top;background:#11131f">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px">
+<h3 style="margin:0;font-size:24px">svc-nginx-leaky</h3>
+<span class="badge crit">100 / 100 &middot; Critical</span>
+</div>
+</div>
+</div>
+<div class="footer"><span>OnionLeak &middot; Part 3 Awad Ahmed</span><span>11 / 15</span></div>
+<aside>Thanks, Umar. I'm Awad — I'll take you through what the scan actually found. On the Apache service: a critical exposed .git repository with a developer's email in the commit log, a leaked public IP on the status page, and a GPS-tagged photo. On the Nginx service: a critical exposed .env file with configuration secrets, and real Google Analytics and AdSense IDs that tie it back to a clearnet payout account. The hardened control, not shown here, correctly returns zero findings above Info.</aside>
+</section>

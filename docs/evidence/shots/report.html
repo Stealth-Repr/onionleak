@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OnionLeak report · 2026-12-20</title>
+<style>
+:root{
+  --bg:#0b0d17;--panel:#131627;--panel2:#191d33;--line:#262b47;--text:#e6e8f5;--mute:#8b91b3;
+  --accent:#a78bfa;--accent2:#34d399;
+  --critical:#e11d48;--high:#f87171;--medium:#fb923c;--low:#fbbf24;--info:#60a5fa;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#2a1f55 0,transparent 60%),var(--bg);
+  color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:1120px;margin:0 auto;padding:32px 22px 80px}
+header.top{display:flex;gap:18px;align-items:center;margin-bottom:26px}
+.logo{width:58px;height:58px;flex:none}
+h1{margin:0;font-size:30px;letter-spacing:-.5px}
+h1 span{color:var(--accent)}
+.sub{color:var(--mute);font-size:13px}
+h2{margin:44px 0 14px;font-size:20px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:6px;height:20px;border-radius:3px;background:linear-gradient(var(--accent),var(--accent2))}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.tile b{display:block;font-size:30px;line-height:1.1}
+.tile small{color:var(--mute)}
+.tile.c b{color:var(--critical)}.tile.h b{color:var(--high)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;gap:16px;align-items:center}
+.card h3{margin:0 0 2px;font-size:17px}
+.card .addr{font:12px var(--mono);color:var(--mute);word-break:break-all}
+.gauge{width:104px;height:104px;flex:none}
+.g-num{fill:var(--text);font:700 26px system-ui}.g-sub{fill:var(--mute);font:10px system-ui}
+.band{display:inline-block;margin:6px 0;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;background:#232845}
+.band.Clean{background:#12372c;color:#6ee7b7}.band.Low{background:#3b3414;color:var(--low)}
+.band.Moderate{background:#3d2a14;color:var(--medium)}.band.High{background:#401c1f;color:var(--high)}
+.band.Critical{background:#4c0f20;color:#fda4af}
+.bar{display:flex;height:8px;border-radius:5px;overflow:hidden;background:#232845;margin-top:8px;min-width:150px}
+.bar i{display:block;height:100%}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:6px}
+.badge{display:inline-block;padding:1px 9px;border-radius:6px;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#0b0d17}
+.badge.critical{background:var(--critical);color:#fff}.badge.high{background:var(--high)}
+.badge.medium{background:var(--medium)}.badge.low{background:var(--low)}.badge.info{background:var(--info)}
+.svc{background:var(--panel);border:1px solid var(--line);border-radius:18px;margin:18px 0;overflow:hidden}
+.svc>.head{display:flex;gap:18px;align-items:center;padding:18px 22px;background:var(--panel2);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.svc>.head .gauge{width:84px;height:84px}
+.svc>.head h3{margin:0;font-size:20px}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.chip{font:12px var(--mono);background:#232845;border-radius:6px;padding:2px 8px;color:#c4c8e4}
+.body{padding:8px 22px 18px}
+.notice{margin:14px 0;padding:10px 14px;border-radius:10px;background:#3d2a14;border:1px solid #5c3d17;color:#fcd9a8;font-size:13px}
+.notice.bad{background:#401c1f;border-color:#6a2a2f;color:#fecaca}
+.filters{display:flex;gap:8px;margin:14px 0 4px;flex-wrap:wrap}
+.filters button{background:#1d2140;border:1px solid var(--line);color:var(--text);border-radius:99px;padding:3px 13px;cursor:pointer;font-size:12px}
+.filters button.on{background:var(--accent);color:#120c2b;border-color:var(--accent);font-weight:700}
+details.f{border:1px solid var(--line);border-left:4px solid var(--info);border-radius:10px;margin:9px 0;background:#10132200}
+details.f.critical{border-left-color:var(--critical)}details.f.high{border-left-color:var(--high)}
+details.f.medium{border-left-color:var(--medium)}details.f.low{border-left-color:var(--low)}
+details.f summary{cursor:pointer;padding:10px 14px;display:flex;gap:10px;align-items:center;list-style:none}
+details.f summary::-webkit-details-marker{display:none}
+details.f summary .t{flex:1;font-weight:600}
+details.f summary .cv{font:12px var(--mono);color:var(--mute)}
+.fb{padding:2px 16px 14px;border-top:1px dashed var(--line)}
+.fb h5{margin:12px 0 4px;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--mute)}
+pre{margin:0;padding:10px 12px;background:#0a0c16;border:1px solid var(--line);border-radius:8px;overflow:auto;font:12.5px/1.5 var(--mono);white-space:pre-wrap;word-break:break-word;color:#d7dbf5}
+.fix{background:#0f2a22;border:1px solid #1d4d3d;border-radius:8px;padding:9px 12px;color:#c9f5e4}
+.tag{font-size:11px;padding:1px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
+.tag.warn{color:var(--medium);border-color:#5c3d17}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.8px}
+.mono{font-family:var(--mono)}
+.pass{color:#6ee7b7;font-weight:700}.fail{color:var(--high);font-weight:700}
+.res{display:inline-block;min-width:30px;text-align:center;border-radius:6px;font-weight:700;font-size:12px;padding:1px 6px}
+.res.TP,.res.TN{background:#12372c;color:#6ee7b7}.res.FP,.res.FN{background:#401c1f;color:var(--high)}
+.timeline{display:grid;grid-template-columns:minmax(0,1fr) 70px 160px;gap:4px 12px;font:12px var(--mono);align-items:center}
+.timeline .u{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#c4c8e4}
+.tl{height:7px;border-radius:4px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.cluster{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:10px 0}
+.nodes{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.node{background:#232845;border:1px solid var(--accent);border-radius:10px;padding:5px 12px;font-weight:600}
+.link{color:var(--accent);font-size:20px}
+.delta{display:flex;gap:10px;align-items:center;font-size:22px;font-weight:700}
+.delta .a{color:var(--high)}.delta .b{color:#6ee7b7}
+.foot{margin-top:50px;color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);padding-top:16px}
+.exec{margin-top:10px;padding:12px 16px;background:#161a30;border-left:3px solid var(--accent);border-radius:8px;font-size:14px;color:#d7dbf5;max-width:900px}
+.hist{display:flex;gap:12px;align-items:center;padding:6px 10px;background:#161a30;border-radius:8px;width:fit-content}
+.conf-bar{display:inline-block;width:46px;height:5px;border-radius:3px;background:#2a2f45;vertical-align:middle;margin-left:6px;overflow:hidden}
+.conf-bar i{display:block;height:100%;background:var(--accent)}
+@media print{body{background:#fff;color:#000}.svc,.card,.tile{border-color:#ccc}}
+</style>
+</head>
+<body><div class="wrap">
+
+<header class="top">
+  <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+    <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#34d399"/></linearGradient></defs>
+    <path d="M32 6c3 8 14 12 14 27a14 14 0 0 1-28 0C18 18 29 14 32 6z" fill="none" stroke="url(#lg)" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M32 14c1.5 6 7 9 7 19a7 7 0 0 1-14 0c0-10 5.500-13 7-19z" fill="none" stroke="url(#lg)" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="32" cy="38" r="3" fill="#34d399"/>
+    <path d="M44 48l12 10" stroke="#f87171" stroke-width="4" stroke-linecap="round"/><circle cx="41" cy="45" r="6" fill="none" stroke="#f87171" stroke-width="3.500"/>
+  </svg>
+  <div>
+    <h1>Onion<span>Leak</span> <small style="font-size:14px;color:var(--mute);font-weight:400">v1.0.0</small></h1>
+    <div class="sub">Information-disclosure &amp; attack-surface report · generated 2026-12-20T11:38:52+00:00 · 157.5 s · proxy socks5h://127.0.0.1:9050</div>
+  <div class="exec">3 service(s) were assessed; 2 disclosed information above Info level and 1 showed none. The highest-exposure service is svc-apache-leaky (score 100/100, Critical). 2 of the assessed services appear to share an operator (svc-apache-leaky, svc-nginx-leaky). 2 critical-severity finding(s) require immediate remediation.</div>
+  </div>
+</header>
+
+<div class="blk" id="overview">
+<div class="tiles">
+  <div class="tile"><b>3<small style="font-size:16px"> / 3</small></b><small>services scanned</small></div>
+  <div class="tile c"><b>2</b><small>critical findings</small></div>
+  <div class="tile h"><b>4</b><small>high findings</small></div>
+  <div class="tile"><b>4</b><small>medium</small></div>
+  <div class="tile"><b>4</b><small>low</small></div>
+  <div class="tile"><b>100</b><small>highest exposure score</small></div>
+</div>
+
+<h2>Services</h2>
+<div class="grid">
+
+  <a class="card" href="#svc-1" style="text-decoration:none;color:inherit">
+    <svg viewBox="0 0 100 100" class="gauge" role="img" aria-label="exposure score 100"><circle cx="50" cy="50" r="42" fill="none" stroke="#2a2f45" stroke-width="9"/><circle cx="50" cy="50" r="42" fill="none" stroke="#e11d48" stroke-width="9" stroke-linecap="round" stroke-dasharray="263.9 263.9" transform="rotate(-90 50 50)"/><text x="50" y="52" text-anchor="middle" class="g-num">100</text><text x="50" y="68" text-anchor="middle" class="g-sub">/ 100</text></svg>
+    <div style="min-width:0;flex:1">
+      <h3>svc-apache-leaky</h3>
+      <div class="addr">tp4excjzuxc444gs6c…2ukdu3r5nwsad.onion</div>
+      
+        <span class="band Critical">Critical exposure</span>
+        
+        <div class="bar"><i style="width:8.333333333333334%;background:var(--critical)"></i><i style="width:16.666666666666668%;background:var(--high)"></i><i style="width:16.666666666666668%;background:var(--medium)"></i><i style="width:25.0%;background:var(--low)"></i></div>
+        <div class="legend"><span><b style="color:var(--critical)">1</b> critical</span><span><b style="color:var(--high)">2</b> high</span><span><b style="color:var(--medium)">2</b> medium</span><span><b style="color:var(--low)">3</b> low</span><span><b style="color:var(--info)">4</b> info</span></div>
+      
+    </div>
+  </a>
+
+  <a class="card" href="#svc-2" style="text-decoration:none;color:inherit">
+    <svg viewBox="0 0 100 100" class="gauge" role="img" aria-label="exposure score 100"><circle cx="50" cy="50" r="42" fill="none" stroke="#2a2f45" stroke-width="9"/><circle cx="50" cy="50" r="42" fill="none" stroke="#e11d48" stroke-width="9" stroke-linecap="round" stroke-dasharray="263.9 263.9" transform="rotate(-90 50 50)"/><text x="50" y="52" text-anchor="middle" class="g-num">100</text><text x="50" y="68" text-anchor="middle" class="g-sub">/ 100</text></svg>
+    <div style="min-width:0;flex:1">
+      <h3>svc-nginx-leaky</h3>
+      <div class="addr">bh2n34w2cbl44o7h4n…z7m3c6dqpnzad.onion</div>
+      
+        <span class="band Critical">Critical exposure</span>
+        
+        <div class="bar"><i style="width:14.285714285714286%;background:var(--critical)"></i><i style="width:28.571428571428573%;background:var(--high)"></i><i style="width:28.571428571428573%;background:var(--medium)"></i><i style="width:14.285714285714286%;background:var(--low)"></i></div>
+        <div class="legend"><span><b style="color:var(--critical)">1</b> critical</span><span><b style="color:var(--high)">2</b> high</span><span><b style="color:var(--medium)">2</b> medium</span><span><b style="color:var(--low)">1</b> low</span><span><b style="color:var(--info)">1</b> info</span></div>
+      
+    </div>
+  </a>
+
+  <a class="card" href="#svc-3" style="text-decoration:none;color:inherit">
+    <svg viewBox="0 0 100 100" class="gauge" role="img" aria-label="exposure score 0"><circle cx="50" cy="50" r="42" fill="none" stroke="#2a2f45" stroke-width="9"/><circle cx="50" cy="50" r="42" fill="none" stroke="#34d399" stroke-width="9" stroke-linecap="round" stroke-dasharray="0.0 263.9" transform="rotate(-90 50 50)"/><text x="50" y="52" text-anchor="middle" class="g-num">0</text><text x="50" y="68" text-anchor="middle" class="g-sub">/ 100</text></svg>
+    <div style="min-width:0;flex:1">
+      <h3>svc-hardened</h3>
+      <div class="addr">zeq4nw5whlvmvvn7xy…ghp7xgxshf3qd.onion</div>
+      
+        <span class="band Clean">Clean exposure</span>
+        
+        <div class="bar"></div>
+        <div class="legend"><span><b style="color:var(--info)">1</b> info</span></div>
+      
+    </div>
+  </a>
+
+</div>
+
+
+<h2>Operator correlation</h2>
+
+<div class="cluster">
+  <div class="nodes"><span class="node">svc-apache-leaky</span><span class="link">⟷</span><span class="node">svc-nginx-leaky</span>
+    <span class="tag warn">likely the same operator</span></div>
+  <ul style="margin:6px 0 0;padding-left:20px;color:#c4c8e4"><li>shared favicon hash: 264287319</li><li>page source 98% similar (threshold 90%)</li></ul>
+</div>
+
+
+
+</div>
+
+<div class="blk" id="cmpsec">
+<h2>Fix &amp; re-scan</h2>
+<p class="sub">Comparison against the earlier scan (2026-12-20T11:38:52+00:00).</p>
+
+<div class="cluster">
+  <div class="delta"><span>svc-apache-leaky</span><span class="a">100</span><span class="link">→</span><span class="b">35</span><span class="sub" style="font-weight:400">exposure score</span></div>
+  <h5 style="margin:12px 0 4px" class="sub">RESOLVED</h5><ul style="margin:0;padding-left:20px"><li><span class="badge critical">critical</span> Exposed .git repository</li><li><span class="badge high">high</span> Public IP address leaked on status page</li><li><span class="badge medium">medium</span> Real hostname leaked on status page</li><li><span class="badge low">low</span> Virtual host name on status page</li><li><span class="badge low">low</span> Server status page exposed</li><li><span class="badge low">low</span> Virtual host name on status page</li><li><span class="badge info">info</span> Private/loopback address on status page</li><li><span class="badge info">info</span> Private/loopback address on status page</li><li><span class="badge info">info</span> Private/loopback address on status page</li></ul>
+  
+  <div class="sub" style="margin-top:8px">3 finding(s) unchanged.</div>
+</div>
+
+<div class="cluster">
+  <div class="delta"><span>svc-nginx-leaky</span><span class="a">100</span><span class="link">→</span><span class="b">70</span><span class="sub" style="font-weight:400">exposure score</span></div>
+  <h5 style="margin:12px 0 4px" class="sub">RESOLVED</h5><ul style="margin:0;padding-left:20px"><li><span class="badge critical">critical</span> Exposed .env file with configuration secrets</li><li><span class="badge low">low</span> Server status page exposed</li></ul>
+  
+  <div class="sub" style="margin-top:8px">5 finding(s) unchanged.</div>
+</div>
+
+<div class="cluster">
+  <div class="delta"><span>svc-hardened</span><span class="a">0</span><span class="link">→</span><span class="b">0</span><span class="sub" style="font-weight:400">exposure score</span></div>
+  
+  
+  <div class="sub" style="margin-top:8px">1 finding(s) unchanged.</div>
+</div>
+
+</div>
+
+
+<h2 class="blk" id="findh">Findings by service</h2>
+
+<section class="svc blk" id="svc-1">
+  <div class="head">
+    <svg viewBox="0 0 100 100" class="gauge" role="img" aria-label="exposure score 100"><circle cx="50" cy="50" r="42" fill="none" stroke="#2a2f45" stroke-width="9"/><circle cx="50" cy="50" r="42" fill="none" stroke="#e11d48" stroke-width="9" stroke-linecap="round" stroke-dasharray="263.9 263.9" transform="rotate(-90 50 50)"/><text x="50" y="52" text-anchor="middle" class="g-num">100</text><text x="50" y="68" text-anchor="middle" class="g-sub">/ 100</text></svg>
+    <div style="flex:1;min-width:240px">
+      <h3>svc-apache-leaky</h3>
+      <div class="meta">
+        <span class="chip">http://tp4excjzuxc444gs6clr4ylanii4kp4tggqap4zjuh72ukdu3r5nwsad.onion</span>
+        <span class="chip">v3</span>
+        <span class="chip">42 requests · 44.5 s</span>
+        <span class="chip">server: Apache/2.4.58 (Ubuntu)</span><span class="chip">favicon_mmh3: 264287319</span>
+      </div>
+    </div>
+    <span class="band Critical">Critical exposure</span>
+  </div>
+  <div class="body" style="padding-bottom:0"><p style="font-size:13.5px;color:#c4c8e4;font-style:italic">svc-apache-leaky discloses information that can unmask its real infrastructure through 4 independent channels: exposed files, its server-status page, page content or image metadata, its response headers. The single most severe issue is &#34;Exposed .git repository&#34; (critical, CVSS 9.1). It is also linked to svc-nginx-leaky with 98% evidence strength, indicating a shared operator.</p></div>
+  
+  <div class="body" style="padding-top:0"><div class="hist">
+    <span style="font-size:20px;letter-spacing:1px">█▃</span>
+    <span class="sub mono">100 → 35 across 2 scans</span>
+  </div></div>
+  <div class="body">
+  
+    
+    
+    
+    <div class="filters" data-for="f1">
+      <button class="on" data-s="all">All 12</button>
+      <button data-s="critical">Critical 1</button><button data-s="high">High 2</button><button data-s="medium">Medium 2</button><button data-s="low">Low 3</button><button data-s="info">Info 4</button>
+    </div>
+    <div id="f1">
+    
+      <details class="f critical" data-s="critical" open>
+        <summary><span class="badge critical">critical</span><span class="t">Exposed .git repository</span>
+          
+          <span class="cv">CVSS 9.1</span>
+          <span class="cv" title="display confidence, derived from validation tag">conf 95%<span class="conf-bar"><i style="width:95%"></i></span></span></summary>
+        <div class="fb">
+          <h5>Evidence</h5><pre>/.git/HEAD → ref: refs/heads/main
+/.git/config readable
+/.git/logs/HEAD readable (commit history)
+developer email: dana.whitfield@northwind-demo.net
+developer name: Dana Whitfield
+remote: https://git.northwind-demo.net/courier/site.git</pre>
+          
+          
+          <h5>Fix</h5><div class="fix">Delete `.git` from the web root and block it (`location ~ /\.git { deny all; }`). Rotate any credentials in history and treat the source as public.</div>
+          <h5>Reference</h5>
+          <div class="sub mono">files.git · CWE-527 · CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N · http://tp4excjzuxc444gs6clr4ylanii…4zjuh72ukdu3r5nwsad.onion/.git/HEAD</div>
+        </div>
+      </details>
+    
+      <details class="f high" data-s="high" open>
+        <summary><span class="badge high">high</span><span class="t">Image contains GPS coordinates (EXIF)</span>
+          
+          <span class="cv">CVSS 7.5</span>
+          <span class="cv" title="display confidence, derived from validation tag">conf 95%<span class="conf-bar"><i style="width:95%"></i></span></span></summary>
+        <div class="fb">
+          <h5>Evidence</h5><pre>/assets/img/warehouse.jpg: GPS 48.8584, 2.2945 (Canon EOS 250D · 2026:03:14 09:12:44)</pre>
+          
+          
+          <h5>Fix</h5><div class="fix">Strip metadata before publishing: `exiftool -all= image.jpg`. Re-strip in your upload pipeline.</div>
+          <h5>Reference</h5>
+          <div class="sub mono">content.exif_gps · CWE-200 · CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N · http://tp4excjzuxc444gs6clr4ylanii…wsad.onion/assets/img/warehouse.jpg</div>
+        </div>
+      </details>
+    
+      <details class="f high" data-s="high" open>
+        <summary><span class="badge high">high</span><span class="t">Public IP address leaked on status page</span>
+          
+          <span class="cv">CVSS 7.5</span>
+          <span class="cv" title="display confidence, derived from validation tag">conf 95%<span class="conf-bar"><i style="width:95%"></i></span></span></summary>
+        <div class="fb">
+          <h5>Evidence</h5><pre>203.0.113.10   «| 203.0.113.10 | http/1.1 | portal.northwind-demo.net:80 | GET /index.html HTTP/1.1 |»</pre>
+          
+          
+          <h5>Fix</h5><div class="fix">Remove the status page. The IP can be used to find the real host with Shodan/Censys; then rotate the server&#39;s address, because it is already exposed.</div>
+          <h5>Reference</h5>
+          <div class="sub mono">status.public_ip · CWE-497 · CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N · http://tp4excjzuxc444gs6clr4ylanii…h72ukdu3r5nwsad.onion/server-status</div>
+        </div>
+      </details>
+    
+      <details class="f medium" data-s="medium" open>
+        <summary><span class="badge medium">medium</span><span class="t">Exact software version disclosed</span>
+          
+          <span class="cv">CVSS 5.3</span>
+          <span class="cv" title="display confidence, derived from validation tag">conf 95%<span class="conf-bar"><i style="width:95%"></i></span></span></summary>
+        <div class="fb">
+          <h5>Evidence</h5><pre>Server: Apache/2.4.58 (Ubuntu)</pre>
+          
+          <h5>Known CVEs for this version (NVD, informational)</h5>
+            <table style="font-size:12px;margin:0"><tr><th>CVE</th><th>CVSS</th><th>Summary</th></tr>
+            <tr><td class="mono"><a href="https://nvd.nist.gov/vuln/detail/CVE-2023-43622" target="_blank" rel="noopener">CVE-2023-43622</a></td>
+              <td><span class="badge high">7.5</span></td><td>An attacker, opening a HTTP/2 connection with an initial window size of 0, was able to block handling of that connection indefinitely in Apache HTTP Server. Thi…</td></tr><tr><td class="mono"><a href="https://nvd.nist.gov/vuln/detail/CVE-2023-38709" target="_blank" rel="noopener">CVE-2023-38709</a></td>
+              <td><span class="badge high">7.3</span></td><td>Faulty input validation in the core of Apache allows malicious or exploitable backend/content generators to split HTTP responses.
+
+This issue affects Apache HTT…</td></tr><tr><td class="mono"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-58577" target="_blank" rel="noopener">CVE-2026-58577</a></td>
+              <td><span class="badge low">3.7</span></td><td>Incomplete cleanup in mod_http2 in Apache HTTP Server 2.4.58 through 2.4.71 leaves a stale reference to an HTTP/2 stream reset by the client before request proc…</td></tr></table>
+          
+          <h5>Fix</h5><div class="fix">Hide versions: Nginx `server_tokens off;`, Apache `ServerTokens Prod` and `ServerSignature Off`, PHP `expose_php = Off`.</div>
+          <h5>Reference</h5>
+          <div class="sub mono">headers.server_version · CWE-200 · CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N · http://tp4excjzuxc444gs6clr4ylanii4kp4tggqap4zjuh72ukdu3r5nwsad.onion/</div>
+        </div>
+      </details>
+    
+      <details class="f medium" data-s="medium" >
+        <summary><span class="badge medium">medium</span><span class="t">Real hostname leaked on status page</span>
+          <span class="tag warn">needs validation</span>
+          <span class="cv">CVSS 5.3</span>
+          <span class="cv" title="display confidence, derived from validation tag">conf 55%<span class="conf-bar"><i style="width:55%"></i></span></span></summary>
+        <div class="fb">
+          <h5>Evidence</h5><pre>portal.northwind-demo.net   «| 203.0.113.10 | http/1.1 | portal.northwind-demo.net:80 | GET /index.html HTTP/1.1 |»</pre>
+          <h5>Triage note</h5><div>not probed (out of scope); validate manually</div>
+          
+          <h5>Fix</h5><div class="fix">Remove the status page and check whether this hostname hosts the same operator&#39;s clearnet site.</div>
+          <h5>Reference</h5>
+          <div class="sub mono">status.domain · CWE-497 · CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N · http://tp4excjzuxc444gs6clr4ylanii…h72ukdu3r5nwsad.onion/server-status</div>
+        </div>
+      </details>
+    
+      <details class="f low" data-s="low" >
+        <summary><span class="badge low">low</span><span class="t">Server status page exposed</span>
+          
+          <span class="cv">CVSS 3.7</span>
+          <span class="cv" title="display confidence, derived from validation tag">conf 95%<span class="conf-bar"><i style="width:95%"></i></span></span></summary>
+        <div class="fb">
+          <h5>Evidence</h5><pre>Apache page reachable at /server-status (HTTP 200)</pre>
+          
+          
+          <h5>Fix</h5><div class="fix">Disable mod_status / stub_status, or restrict it to 127.0.0.1 (Apache: `Require local`; Nginx: `allow 127.0.0.1; deny all;`).</div>
+          <h5>Reference</h5>
+          <div class="sub mono">status.page · CWE-200 · CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N · http://tp4excjzuxc444gs6clr4ylanii…h72ukdu3r5nwsad.onion/server-status</div>
+        </div>
+      </details>
+    
+      <details class="f low" data-s="low" >
+        <summary><span class="badge low">low</span><span class="t">Virtual host name on status page</span>
+          <span class="tag warn">likely internal</span>
+          <span class="cv">CVSS 3.7</span>
+          <span class="cv" title="display confidence, derived from validation tag">conf 35%<span class="conf-bar"><i style="width:35%"></i></span></span></summary>
+        <div class="fb">
+          <h5>Evidence</h5><pre>site2.com   «| 127.0.0.1 | http/1.1 | site2.com:80 | GET /about.html HTTP/1.1 |»</pre>
+          <h5>Triage note</h5><div>matches an internal/placeholder virtual-host pattern; reported as Low, needs manual validation (Jin et al., §5.2.3)</div>
+          
+          <h5>Fix</h5><div class="fix">Disable the status page. The name looks like an internal virtual host and was downgraded; confirm manually.</div>
+          <h5>Reference</h5>
+          <div class="sub mono">status.vhost · CWE-200 · CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N · http://tp4excjzuxc444gs6clr4ylanii…h72ukdu3r5nwsad.onion/server-status</div>
+        </div>
+      </details>
+    
+      <details class="f low" data-s="low" >
+        <summary><span class="badge low">low</span><span class="t">Virtual host name on status page</span>
+          <span class="tag warn">likely internal</span>
+          <span class="cv">CVSS 3.7</span>
+          <span class="cv" title="display confidence, derived from validation tag">conf 35%<span class="conf-bar"><i style="width:35%"></i></span></span></summary>
+        <div class="fb">
+          <h5>Evidence</h5><pre>site1.com   «| 127.0.0.1 | http/1.1 | site1.com:80 | GET /services.html HTTP/1.1 |»</pre>
+          <h5>Triage note</h5><div>matches an internal/placeholder virtual-host pattern; reported as Low, needs manual validation (Jin et al., §5.2.3)</div>
+          
+          <h5>Fix</h5><div class="fix">Disable the status page. The name looks like an internal virtual host and was downgraded; confirm manually.</div>
+          <h5>Reference</h5>
+          <div class="sub mono">status.vhost · CWE-200 · CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N · http://tp4excjzuxc444gs6clr4ylanii…h72ukdu3r5nwsad.onion/server-status</div>
+        </div>
+      </details>
+    
+      <details class="f info" data-s="info" >
+        <summary><span class="badge info">info</span><span class="t">Services appear to share an operator</span>
+          
+          <span class="cv">CVSS 0.0</span>
+          <span class="cv" title="display confidence, derived from validation tag">conf 95%<span class="conf-bar"><i style="width:95%"></i></span></span></summary>
+        <div class="fb">
+          <h5>Evidence</h5><pre>Likely the same operator as: svc-nginx-leaky
+shared favicon hash: 264287319
+page source 98% similar (threshold 90%)</pre>
+          
+          
+          <h5>Fix</h5><div class="fix">If these services should be unlinkable, separate their content, identifiers and wallets.</div>
+          <h5>Reference</h5>
+          <div class="sub mono">correlate.cluster · CWE-200 · CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N</div>
+        </div>
+      </details>
+    
+      <details class="f info" data-s="info" >
+        <summary><span class="badge info">info</span><span class="t">Private/loopback address on status page</span>
+          
+          <span class="cv">CVSS 0.0</span>
+          <span class="cv" title="display confidence, derived from validation tag">conf 95%<span class="conf-bar"><i style="width:95%"></i></span></span></summary>
+        <div class="fb">
+          <h5>Evidence</h5><pre>172.19.0.2   «Apache Server Status for tp4excjzuxc444gs6clr4ylanii4kp4tggqap4zjuh72ukdu3r5nwsad.onion (via 172.19.0.2)»</pre>
+          
+          
+          <h5>Fix</h5><div class="fix">Informational: private addresses do not reveal a public location.</div>
+          <h5>Reference</h5>
+          <div class="sub mono">status.private_ip · CWE-200 · CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N · http://tp4excjzuxc444gs6clr4ylanii…h72ukdu3r5nwsad.onion/server-status</div>
+        </div>
+      </details>
+    
+      <details class="f info" data-s="info" >
+        <summary><span class="badge info">info</span><span class="t">Private/loopback address on status page</span>
+          
+          <span class="cv">CVSS 0.0</span>
+          <span class="cv" title="display confidence, derived from validation tag">conf 95%<span class="conf-bar"><i style="width:95%"></i></span></span></summary>
+        <div class="fb">
+          <h5>Evidence</h5><pre>127.0.0.1   «| 127.0.0.1 | http/1.1 | | |»</pre>
+          
+          
+          <h5>Fix</h5><div class="fix">Informational: private addresses do not reveal a public location.</div>
+          <h5>Reference</h5>
+          <div class="sub mono">status.private_ip · CWE-200 · CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N · http://tp4excjzuxc444gs6clr4ylanii…h72ukdu3r5nwsad.onion/server-status</div>
+        </div>
+      </details>
+    
+      <details class="f info" data-s="info" >
+        <summary><span class="badge info">info</span><span class="t">Private/loopback address on status page</span>
+          
+          <span class="cv">CVSS 0.0</span>
+          <span class="cv" title="display confidence, derived from validation tag">conf 95%<span class="conf-bar"><i style="width:95%"></i></span></span></summary>
+        <div class="fb">
+          <h5>Evidence</h5><pre>172.19.0.5   «| 172.19.0.5 | http/1.1 | portal.northwind-demo.net:80 | GET / HTTP/1.1 |»</pre>
+          
+          
+          <h5>Fix</h5><div class="fix">Informational: private addresses do not reveal a public location.</div>
+          <h5>Reference</h5>
+          <div class="sub mono">status.private_ip · CWE-200 · CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N · http://tp4excjzuxc444gs6clr4ylanii…h72ukdu3r5nwsad.onion/server-status</div>
+        </div>
+      </details>
+    
+    </div>
+
+    <details style="margin-top:16px"><summary class="sub" style="cursor:pointer">Request log (42 requests, via tor)</summary>
+      
+      <div class="timeline" style="margin-top:10px">
+      
+        <div class="u" title="http://tp4excjzuxc444gs6clr4ylanii4kp4tggqap4zjuh72ukdu3r5nwsad.onion/">/</div>
+        <div>200</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:100.0%"></div>9.7s</div>
+      
+        <div class="u" title="http://tp4excjzuxc444gs6clr4ylanii4kp4tggqap4zjuh72ukdu3r5nwsad.onion/server-status">/server-status</div>
+        <div>200</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:7.731958762886599%"></div>0.75s</div>
+      
+        <div class="u" title="http://tp4excjzuxc444gs6clr4ylanii4kp4tggqap4zjuh72ukdu3r5nwsad.onion/onionleak-7255c648d351">/onionleak-7255c648d351</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:9.278350515463918%"></div>0.9s</div>
+      
+        <div class="u" title="http://tp4excjzuxc444gs6clr4ylanii4kp4tggqap4zjuh72ukdu3r5nwsad.onion/server-info">/server-info</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:7.835051546391753%"></div>0.76s</div>
+      
+        <div class="u" title="http://tp4excjzuxc444gs6clr4ylanii4kp4tggqap4zjuh72ukdu3r5nwsad.onion/nginx-status">/nginx-status</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:7.628865979381444%"></div>0.74s</div>
+      
+        <div class="u" title="http://tp4excjzuxc444gs6clr4ylanii4kp4tggqap4zjuh72ukdu3r5nwsad.onion/nginx_status">/nginx_status</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:7.938144329896907%"></div>0.77s</div>
+      
+        <div class="u" title="http://tp4excjzuxc444gs6clr4ylanii4kp4tggqap4zjuh72ukdu3r5nwsad.onion/stub_status">/stub_status</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:7.5257731958762895%"></div>0.73s</div>
+      
+        <div class="u" title="http://tp4excjzuxc444gs6clr4ylanii4kp4tggqap4zjuh72ukdu3r5nwsad.onion/services.html">/services.html</div>
+        <div>200</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:11.546391752577321%"></div>1.12s</div>
+      
+        <div class="u" title="http://tp4excjzuxc444gs6clr4ylanii4kp4tggqap4zjuh72ukdu3r5nwsad.onion/about.html">/about.html</div>
+        <div>200</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:9.07216494845361%"></div>0.88s</div>
+      
+        <div class="u" title="http://tp4excjzuxc444gs6clr4ylanii4kp4tggqap4zjuh72ukdu3r5nwsad.onion/contact.html">/contact.html</div>
+        <div>200</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:7.5257731958762895%"></div>0.73s</div>
+      
+        <div class="u" title="http://tp4excjzuxc444gs6clr4ylanii4kp4tggqap4zjuh72ukdu3r5nwsad.onion/.git/HEAD">/.git/HEAD</div>
+        <div>200</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:7.31958762886598%"></div>0.71s</div>
+      
+        <div class="u" title="http://tp4excjzuxc444gs6clr4ylanii4kp4tggqap4zjuh72ukdu3r5nwsad.onion/.git/config">/.git/config</div>
+        <div>200</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:11.546391752577321%"></div>1.12s</div>
+      
+        <div class="u" title="http://tp4excjzuxc444gs6clr4ylanii4kp4tggqap4zjuh72ukdu3r5nwsad.onion/.git/logs/HEAD">/.git/logs/HEAD</div>
+        <div>200</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:8.041237113402062%"></div>0.78s</div>
+      
+        <div class="u" title="http://tp4excjzuxc444gs6clr4ylanii4kp4tggqap4zjuh72ukdu3r5nwsad.onion/.env">/.env</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:15.257731958762887%"></div>1.48s</div>
+      
+        <div class="u" title="http://tp4excjzuxc444gs6clr4ylanii4kp4tggqap4zjuh72ukdu3r5nwsad.onion/backup.zip">/backup.zip</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:12.164948453608249%"></div>1.18s</div>
+      
+        <div class="u" title="http://tp4excjzuxc444gs6clr4ylanii4kp4tggqap4zjuh72ukdu3r5nwsad.onion/backup.tar.gz">/backup.tar.gz</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:15.670103092783506%"></div>1.52s</div>
+      
+        <div class="u" title="http://tp4excjzuxc444gs6clr4ylanii4kp4tggqap4zjuh72ukdu3r5nwsad.onion/backup.sql">/backup.sql</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:7.835051546391753%"></div>0.76s</div>
+      
+        <div class="u" title="http://tp4excjzuxc444gs6clr4ylanii4kp4tggqap4zjuh72ukdu3r5nwsad.onion/db.sql">/db.sql</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:7.422680412371134%"></div>0.72s</div>
+      
+        <div class="u" title="http://tp4excjzuxc444gs6clr4ylanii4kp4tggqap4zjuh72ukdu3r5nwsad.onion/site.zip">/site.zip</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:11.443298969072167%"></div>1.11s</div>
+      
+        <div class="u" title="http://tp4excjzuxc444gs6clr4ylanii4kp4tggqap4zjuh72ukdu3r5nwsad.onion/www.zip">/www.zip</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:11.237113402061858%"></div>1.09s</div>
+      
+        <div class="u" title="http://tp4excjzuxc444gs6clr4ylanii4kp4tggqap4zjuh72ukdu3r5nwsad.onion/backup.tar">/backup.tar</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:7.835051546391753%"></div>0.76s</div>
+      
+        <div class="u" title="http://tp4excjzuxc444gs6clr4ylanii4kp4tggqap4zjuh72ukdu3r5nwsad.onion/.htpasswd">/.htpasswd</div>
+        <div>403</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:7.31958762886598%"></div>0.71s</div>
+      
+        <div class="u" title="http://tp4excjzuxc444gs6clr4ylanii4kp4tggqap4zjuh72ukdu3r5nwsad.onion/phpinfo.php">/phpinfo.php</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:7.216494845360825%"></div>0.7s</div>
+      
+        <div class="u" title="http://tp4excjzuxc444gs6clr4ylanii4kp4tggqap4zjuh72ukdu3r5nwsad.onion/.svn/wc.db">/.svn/wc.db</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:7.31958762886598%"></div>0.71s</div>
+      
+        <div class="u" title="http://tp4excjzuxc444gs6clr4ylanii4kp4tggqap4zjuh72ukdu3r5nwsad.onion/.hg/hgrc">/.hg/hgrc</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:7.835051546391753%"></div>0.76s</div>
+      
+        <div class="u" title="http://tp4excjzuxc444gs6clr4ylanii4kp4tggqap4zjuh72ukdu3r5nwsad.onion/.DS_Store">/.DS_Store</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:7.31958762886598%"></div>0.71s</div>
+      
+        <div class="u" title="http://tp4excjzuxc444gs6clr4ylanii4kp4tggqap4zjuh72ukdu3r5nwsad.onion/robots.txt">/robots.txt</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:7.422680412371134%"></div>0.72s</div>
+      
+        <div class="u" title="http://tp4excjzuxc444gs6clr4ylanii4kp4tggqap4zjuh72ukdu3r5nwsad.onion/">/</div>
+        <div>200</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:7.216494845360825%"></div>0.7s</div>
+      
+        <div class="u" title="http://tp4excjzuxc444gs6clr4ylanii4kp4tggqap4zjuh72ukdu3r5nwsad.onion/uploads/">/uploads/</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:7.422680412371134%"></div>0.72s</div>
+      
+        <div class="u" title="http://tp4excjzuxc444gs6clr4ylanii4kp4tggqap4zjuh72ukdu3r5nwsad.onion/files/">/files/</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:12.680412371134022%"></div>1.23s</div>
+      
+        <div class="u" title="http://tp4excjzuxc444gs6clr4ylanii4kp4tggqap4zjuh72ukdu3r5nwsad.onion/images/">/images/</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:9.07216494845361%"></div>0.88s</div>
+      
+        <div class="u" title="http://tp4excjzuxc444gs6clr4ylanii4kp4tggqap4zjuh72ukdu3r5nwsad.onion/img/">/img/</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:7.113402061855671%"></div>0.69s</div>
+      
+        <div class="u" title="http://tp4excjzuxc444gs6clr4ylanii4kp4tggqap4zjuh72ukdu3r5nwsad.onion/backup/">/backup/</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:7.422680412371134%"></div>0.72s</div>
+      
+        <div class="u" title="http://tp4excjzuxc444gs6clr4ylanii4kp4tggqap4zjuh72ukdu3r5nwsad.onion/backups/">/backups/</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:7.422680412371134%"></div>0.72s</div>
+      
+        <div class="u" title="http://tp4excjzuxc444gs6clr4ylanii4kp4tggqap4zjuh72ukdu3r5nwsad.onion/static/">/static/</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:7.5257731958762895%"></div>0.73s</div>
+      
+        <div class="u" title="http://tp4excjzuxc444gs6clr4ylanii4kp4tggqap4zjuh72ukdu3r5nwsad.onion/assets/">/assets/</div>
+        <div>403</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:7.113402061855671%"></div>0.69s</div>
+      
+        <div class="u" title="http://tp4excjzuxc444gs6clr4ylanii4kp4tggqap4zjuh72ukdu3r5nwsad.onion/logs/">/logs/</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:7.216494845360825%"></div>0.7s</div>
+      
+        <div class="u" title="http://tp4excjzuxc444gs6clr4ylanii4kp4tggqap4zjuh72ukdu3r5nwsad.onion/old/">/old/</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:7.731958762886599%"></div>0.75s</div>
+      
+        <div class="u" title="http://tp4excjzuxc444gs6clr4ylanii4kp4tggqap4zjuh72ukdu3r5nwsad.onion/tmp/">/tmp/</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:7.31958762886598%"></div>0.71s</div>
+      
+        <div class="u" title="http://tp4excjzuxc444gs6clr4ylanii4kp4tggqap4zjuh72ukdu3r5nwsad.onion/assets/img/">/assets/img/</div>
+        <div>403</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:7.216494845360825%"></div>0.7s</div>
+      
+        <div class="u" title="http://tp4excjzuxc444gs6clr4ylanii4kp4tggqap4zjuh72ukdu3r5nwsad.onion/assets/img/warehouse.jpg">/assets/img/warehouse.jpg</div>
+        <div>200</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:11.855670103092782%"></div>1.15s</div>
+      
+        <div class="u" title="http://tp4excjzuxc444gs6clr4ylanii4kp4tggqap4zjuh72ukdu3r5nwsad.onion/favicon.ico">/favicon.ico</div>
+        <div>200</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:7.31958762886598%"></div>0.71s</div>
+      
+      </div>
+    </details>
+  
+  </div>
+</section>
+
+<section class="svc blk" id="svc-2">
+  <div class="head">
+    <svg viewBox="0 0 100 100" class="gauge" role="img" aria-label="exposure score 100"><circle cx="50" cy="50" r="42" fill="none" stroke="#2a2f45" stroke-width="9"/><circle cx="50" cy="50" r="42" fill="none" stroke="#e11d48" stroke-width="9" stroke-linecap="round" stroke-dasharray="263.9 263.9" transform="rotate(-90 50 50)"/><text x="50" y="52" text-anchor="middle" class="g-num">100</text><text x="50" y="68" text-anchor="middle" class="g-sub">/ 100</text></svg>
+    <div style="flex:1;min-width:240px">
+      <h3>svc-nginx-leaky</h3>
+      <div class="meta">
+        <span class="chip">http://bh2n34w2cbl44o7h4n566b3kafgrr57cdbebsecvoirz7m3c6dqpnzad.onion</span>
+        <span class="chip">v3</span>
+        <span class="chip">40 requests · 58.61 s</span>
+        <span class="chip">server: nginx/1.27.5</span><span class="chip">favicon_mmh3: 264287319</span>
+      </div>
+    </div>
+    <span class="band Critical">Critical exposure</span>
+  </div>
+  <div class="body" style="padding-bottom:0"><p style="font-size:13.5px;color:#c4c8e4;font-style:italic">svc-nginx-leaky discloses information that can unmask its real infrastructure through 5 independent channels: exposed files, shared analytics/advertising identifiers, page content or image metadata, its response headers, its server-status page. The single most severe issue is &#34;Exposed .env file with configuration secrets&#34; (critical, CVSS 9.1). It is also linked to svc-apache-leaky with 98% evidence strength, indicating a shared operator.</p></div>
+  
+  <div class="body" style="padding-top:0"><div class="hist">
+    <span style="font-size:20px;letter-spacing:1px">█▆</span>
+    <span class="sub mono">100 → 70 across 2 scans</span>
+  </div></div>
+  <div class="body">
+  
+    
+    
+    
+    <div class="filters" data-for="f2">
+      <button class="on" data-s="all">All 7</button>
+      <button data-s="critical">Critical 1</button><button data-s="high">High 2</button><button data-s="medium">Medium 2</button><button data-s="low">Low 1</button><button data-s="info">Info 1</button>
+    </div>
+    <div id="f2">
+    
+      <details class="f critical" data-s="critical" open>
+        <summary><span class="badge critical">critical</span><span class="t">Exposed .env file with configuration secrets</span>
+          
+          <span class="cv">CVSS 9.1</span>
+          <span class="cv" title="display confidence, derived from validation tag">conf 95%<span class="conf-bar"><i style="width:95%"></i></span></span></summary>
+        <div class="fb">
+          <h5>Evidence</h5><pre>8 variables exposed (values masked):
+APP_ENV=pr********
+APP_KEY=ba********   ← secret
+DB_HOST=10*******
+DB_DATABASE=co*****
+DB_USERNAME=co********
+DB_PASSWORD=De********   ← secret
+MAIL_PASSWORD=de********   ← secret
+API_TOKEN=de********   ← secret</pre>
+          
+          
+          <h5>Fix</h5><div class="fix">Remove the file from the web root, block dotfiles, and rotate every secret it contained.</div>
+          <h5>Reference</h5>
+          <div class="sub mono">files.env · CWE-538 · CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N · http://bh2n34w2cbl44o7h4n566b3kafg…dbebsecvoirz7m3c6dqpnzad.onion/.env</div>
+        </div>
+      </details>
+    
+      <details class="f high" data-s="high" open>
+        <summary><span class="badge high">high</span><span class="t">Google AdSense publisher ID links this service to a payout account</span>
+          
+          <span class="cv">CVSS 8.6</span>
+          <span class="cv" title="display confidence, derived from validation tag">conf 95%<span class="conf-bar"><i style="width:95%"></i></span></span></summary>
+        <div class="fb">
+          <h5>Evidence</h5><pre>Google AdSense ID ca-pub-1234567890123456   «&lt;script async src=&#34;https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1234567890123456&#34; crossorigin=&#34;anonymous&#34;&gt;&lt;/script&gt;»</pre>
+          
+          
+          <h5>Fix</h5><div class="fix">Remove ad code. AdSense IDs map directly to a real, paid-to identity.</div>
+          <h5>Reference</h5>
+          <div class="sub mono">tracking.adsense · CWE-359 · CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N · http://bh2n34w2cbl44o7h4n566b3kafgrr57cdbebsecvoirz7m3c6dqpnzad.onion/</div>
+        </div>
+      </details>
+    
+      <details class="f high" data-s="high" open>
+        <summary><span class="badge high">high</span><span class="t">Google Analytics 4 ID links this service to a clearnet account</span>
+          
+          <span class="cv">CVSS 8.6</span>
+          <span class="cv" title="display confidence, derived from validation tag">conf 95%<span class="conf-bar"><i style="width:95%"></i></span></span></summary>
+        <div class="fb">
+          <h5>Evidence</h5><pre>Google Analytics 4 ID G-LAB0DEMO42   «&lt;script async src=&#34;https://www.googletagmanager.com/gtag/js?id=G-LAB0DEMO42&#34;&gt;&lt;/script&gt;»</pre>
+          
+          
+          <h5>Fix</h5><div class="fix">Remove analytics from onion services.</div>
+          <h5>Reference</h5>
+          <div class="sub mono">tracking.ga4 · CWE-359 · CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N · http://bh2n34w2cbl44o7h4n566b3kafgrr57cdbebsecvoirz7m3c6dqpnzad.onion/</div>
+        </div>
+      </details>
+    
+      <details class="f medium" data-s="medium" >
+        <summary><span class="badge medium">medium</span><span class="t">Bitcoin address published</span>
+          
+          <span class="cv">CVSS 5.3</span>
+          <span class="cv" title="display confidence, derived from validation tag">conf 95%<span class="conf-bar"><i style="width:95%"></i></span></span></summary>
+        <div class="fb">
+          <h5>Evidence</h5><pre>1PNzsKuAbjzFX12wNenESW5bVaCnSc5Noa   «&lt;footer&gt;© 2026 Northwind Courier. All rights reserved. &lt;p class=&#34;donate&#34;&gt;Support the riders: 1PNzsKuAbjzFX12wNenESW5bVaCnSc5Noa&lt;/p&gt;&lt;/footer&gt;»</pre>
+          
+          
+          <h5>Fix</h5><div class="fix">Use a fresh address per service; reuse links this service to every other place it appears.</div>
+          <h5>Reference</h5>
+          <div class="sub mono">content.wallet_btc · CWE-359 · CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N · http://bh2n34w2cbl44o7h4n566b3kafgrr57cdbebsecvoirz7m3c6dqpnzad.onion/</div>
+        </div>
+      </details>
+    
+      <details class="f medium" data-s="medium" >
+        <summary><span class="badge medium">medium</span><span class="t">Exact software version disclosed</span>
+          
+          <span class="cv">CVSS 5.3</span>
+          <span class="cv" title="display confidence, derived from validation tag">conf 95%<span class="conf-bar"><i style="width:95%"></i></span></span></summary>
+        <div class="fb">
+          <h5>Evidence</h5><pre>Server: nginx/1.27.5</pre>
+          
+          <div class="tag warn">no CVE matched this version by keyword search — absence of a match is not proof the version is unaffected; check the vendor&#39;s advisories directly</div>
+          <h5>Fix</h5><div class="fix">Hide versions: Nginx `server_tokens off;`, Apache `ServerTokens Prod` and `ServerSignature Off`, PHP `expose_php = Off`.</div>
+          <h5>Reference</h5>
+          <div class="sub mono">headers.server_version · CWE-200 · CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N · http://bh2n34w2cbl44o7h4n566b3kafgrr57cdbebsecvoirz7m3c6dqpnzad.onion/</div>
+        </div>
+      </details>
+    
+      <details class="f low" data-s="low" >
+        <summary><span class="badge low">low</span><span class="t">Server status page exposed</span>
+          
+          <span class="cv">CVSS 3.7</span>
+          <span class="cv" title="display confidence, derived from validation tag">conf 95%<span class="conf-bar"><i style="width:95%"></i></span></span></summary>
+        <div class="fb">
+          <h5>Evidence</h5><pre>Nginx stub_status page reachable at /nginx_status (HTTP 200)</pre>
+          
+          
+          <h5>Fix</h5><div class="fix">Disable mod_status / stub_status, or restrict it to 127.0.0.1 (Apache: `Require local`; Nginx: `allow 127.0.0.1; deny all;`).</div>
+          <h5>Reference</h5>
+          <div class="sub mono">status.page · CWE-200 · CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N · http://bh2n34w2cbl44o7h4n566b3kafg…oirz7m3c6dqpnzad.onion/nginx_status</div>
+        </div>
+      </details>
+    
+      <details class="f info" data-s="info" >
+        <summary><span class="badge info">info</span><span class="t">Services appear to share an operator</span>
+          
+          <span class="cv">CVSS 0.0</span>
+          <span class="cv" title="display confidence, derived from validation tag">conf 95%<span class="conf-bar"><i style="width:95%"></i></span></span></summary>
+        <div class="fb">
+          <h5>Evidence</h5><pre>Likely the same operator as: svc-apache-leaky
+shared favicon hash: 264287319
+page source 98% similar (threshold 90%)</pre>
+          
+          
+          <h5>Fix</h5><div class="fix">If these services should be unlinkable, separate their content, identifiers and wallets.</div>
+          <h5>Reference</h5>
+          <div class="sub mono">correlate.cluster · CWE-200 · CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N</div>
+        </div>
+      </details>
+    
+    </div>
+
+    <details style="margin-top:16px"><summary class="sub" style="cursor:pointer">Request log (40 requests, via tor)</summary>
+      
+      <div class="timeline" style="margin-top:10px">
+      
+        <div class="u" title="http://bh2n34w2cbl44o7h4n566b3kafgrr57cdbebsecvoirz7m3c6dqpnzad.onion/">/</div>
+        <div>200</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:100.0%"></div>20.15s</div>
+      
+        <div class="u" title="http://bh2n34w2cbl44o7h4n566b3kafgrr57cdbebsecvoirz7m3c6dqpnzad.onion/server-status">/server-status</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.73s</div>
+      
+        <div class="u" title="http://bh2n34w2cbl44o7h4n566b3kafgrr57cdbebsecvoirz7m3c6dqpnzad.onion/server-info">/server-info</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4.119106699751861%"></div>0.83s</div>
+      
+        <div class="u" title="http://bh2n34w2cbl44o7h4n566b3kafgrr57cdbebsecvoirz7m3c6dqpnzad.onion/nginx-status">/nginx-status</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4.4665012406947895%"></div>0.9s</div>
+      
+        <div class="u" title="http://bh2n34w2cbl44o7h4n566b3kafgrr57cdbebsecvoirz7m3c6dqpnzad.onion/nginx_status">/nginx_status</div>
+        <div>200</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.8s</div>
+      
+        <div class="u" title="http://bh2n34w2cbl44o7h4n566b3kafgrr57cdbebsecvoirz7m3c6dqpnzad.onion/onionleak-a868bc56da74">/onionleak-a868bc56da74</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.79s</div>
+      
+        <div class="u" title="http://bh2n34w2cbl44o7h4n566b3kafgrr57cdbebsecvoirz7m3c6dqpnzad.onion/stub_status">/stub_status</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.79s</div>
+      
+        <div class="u" title="http://bh2n34w2cbl44o7h4n566b3kafgrr57cdbebsecvoirz7m3c6dqpnzad.onion/services.html">/services.html</div>
+        <div>200</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4.913151364764269%"></div>0.99s</div>
+      
+        <div class="u" title="http://bh2n34w2cbl44o7h4n566b3kafgrr57cdbebsecvoirz7m3c6dqpnzad.onion/about.html">/about.html</div>
+        <div>200</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.78s</div>
+      
+        <div class="u" title="http://bh2n34w2cbl44o7h4n566b3kafgrr57cdbebsecvoirz7m3c6dqpnzad.onion/contact.html">/contact.html</div>
+        <div>200</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:8.933002481389579%"></div>1.8s</div>
+      
+        <div class="u" title="http://bh2n34w2cbl44o7h4n566b3kafgrr57cdbebsecvoirz7m3c6dqpnzad.onion/.git/HEAD">/.git/HEAD</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.79s</div>
+      
+        <div class="u" title="http://bh2n34w2cbl44o7h4n566b3kafgrr57cdbebsecvoirz7m3c6dqpnzad.onion/.env">/.env</div>
+        <div>200</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:5.161290322580646%"></div>1.04s</div>
+      
+        <div class="u" title="http://bh2n34w2cbl44o7h4n566b3kafgrr57cdbebsecvoirz7m3c6dqpnzad.onion/backup.zip">/backup.zip</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4.069478908188586%"></div>0.82s</div>
+      
+        <div class="u" title="http://bh2n34w2cbl44o7h4n566b3kafgrr57cdbebsecvoirz7m3c6dqpnzad.onion/backup.tar.gz">/backup.tar.gz</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.77s</div>
+      
+        <div class="u" title="http://bh2n34w2cbl44o7h4n566b3kafgrr57cdbebsecvoirz7m3c6dqpnzad.onion/backup.sql">/backup.sql</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.77s</div>
+      
+        <div class="u" title="http://bh2n34w2cbl44o7h4n566b3kafgrr57cdbebsecvoirz7m3c6dqpnzad.onion/db.sql">/db.sql</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:8.03970223325062%"></div>1.62s</div>
+      
+        <div class="u" title="http://bh2n34w2cbl44o7h4n566b3kafgrr57cdbebsecvoirz7m3c6dqpnzad.onion/site.zip">/site.zip</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.8s</div>
+      
+        <div class="u" title="http://bh2n34w2cbl44o7h4n566b3kafgrr57cdbebsecvoirz7m3c6dqpnzad.onion/www.zip">/www.zip</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:5.062034739454095%"></div>1.02s</div>
+      
+        <div class="u" title="http://bh2n34w2cbl44o7h4n566b3kafgrr57cdbebsecvoirz7m3c6dqpnzad.onion/backup.tar">/backup.tar</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.8s</div>
+      
+        <div class="u" title="http://bh2n34w2cbl44o7h4n566b3kafgrr57cdbebsecvoirz7m3c6dqpnzad.onion/.htpasswd">/.htpasswd</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:5.955334987593052%"></div>1.2s</div>
+      
+        <div class="u" title="http://bh2n34w2cbl44o7h4n566b3kafgrr57cdbebsecvoirz7m3c6dqpnzad.onion/phpinfo.php">/phpinfo.php</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4.01985111662531%"></div>0.81s</div>
+      
+        <div class="u" title="http://bh2n34w2cbl44o7h4n566b3kafgrr57cdbebsecvoirz7m3c6dqpnzad.onion/.svn/wc.db">/.svn/wc.db</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:6.302729528535981%"></div>1.27s</div>
+      
+        <div class="u" title="http://bh2n34w2cbl44o7h4n566b3kafgrr57cdbebsecvoirz7m3c6dqpnzad.onion/.hg/hgrc">/.hg/hgrc</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.78s</div>
+      
+        <div class="u" title="http://bh2n34w2cbl44o7h4n566b3kafgrr57cdbebsecvoirz7m3c6dqpnzad.onion/.DS_Store">/.DS_Store</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:11.76178660049628%"></div>2.37s</div>
+      
+        <div class="u" title="http://bh2n34w2cbl44o7h4n566b3kafgrr57cdbebsecvoirz7m3c6dqpnzad.onion/robots.txt">/robots.txt</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.78s</div>
+      
+        <div class="u" title="http://bh2n34w2cbl44o7h4n566b3kafgrr57cdbebsecvoirz7m3c6dqpnzad.onion/">/</div>
+        <div>200</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4.764267990074442%"></div>0.96s</div>
+      
+        <div class="u" title="http://bh2n34w2cbl44o7h4n566b3kafgrr57cdbebsecvoirz7m3c6dqpnzad.onion/uploads/">/uploads/</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.79s</div>
+      
+        <div class="u" title="http://bh2n34w2cbl44o7h4n566b3kafgrr57cdbebsecvoirz7m3c6dqpnzad.onion/files/">/files/</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4.01985111662531%"></div>0.81s</div>
+      
+        <div class="u" title="http://bh2n34w2cbl44o7h4n566b3kafgrr57cdbebsecvoirz7m3c6dqpnzad.onion/images/">/images/</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:5.6575682382134%"></div>1.14s</div>
+      
+        <div class="u" title="http://bh2n34w2cbl44o7h4n566b3kafgrr57cdbebsecvoirz7m3c6dqpnzad.onion/img/">/img/</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.76s</div>
+      
+        <div class="u" title="http://bh2n34w2cbl44o7h4n566b3kafgrr57cdbebsecvoirz7m3c6dqpnzad.onion/backup/">/backup/</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4.962779156327544%"></div>1.0s</div>
+      
+        <div class="u" title="http://bh2n34w2cbl44o7h4n566b3kafgrr57cdbebsecvoirz7m3c6dqpnzad.onion/backups/">/backups/</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:6.153846153846154%"></div>1.24s</div>
+      
+        <div class="u" title="http://bh2n34w2cbl44o7h4n566b3kafgrr57cdbebsecvoirz7m3c6dqpnzad.onion/static/">/static/</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.8s</div>
+      
+        <div class="u" title="http://bh2n34w2cbl44o7h4n566b3kafgrr57cdbebsecvoirz7m3c6dqpnzad.onion/assets/">/assets/</div>
+        <div>403</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.79s</div>
+      
+        <div class="u" title="http://bh2n34w2cbl44o7h4n566b3kafgrr57cdbebsecvoirz7m3c6dqpnzad.onion/logs/">/logs/</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4.267990074441688%"></div>0.86s</div>
+      
+        <div class="u" title="http://bh2n34w2cbl44o7h4n566b3kafgrr57cdbebsecvoirz7m3c6dqpnzad.onion/old/">/old/</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4.119106699751861%"></div>0.83s</div>
+      
+        <div class="u" title="http://bh2n34w2cbl44o7h4n566b3kafgrr57cdbebsecvoirz7m3c6dqpnzad.onion/tmp/">/tmp/</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4.813895781637718%"></div>0.97s</div>
+      
+        <div class="u" title="http://bh2n34w2cbl44o7h4n566b3kafgrr57cdbebsecvoirz7m3c6dqpnzad.onion/assets/img/">/assets/img/</div>
+        <div>403</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4.516129032258065%"></div>0.91s</div>
+      
+        <div class="u" title="http://bh2n34w2cbl44o7h4n566b3kafgrr57cdbebsecvoirz7m3c6dqpnzad.onion/assets/img/warehouse.jpg">/assets/img/warehouse.jpg</div>
+        <div>200</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:8.436724565756824%"></div>1.7s</div>
+      
+        <div class="u" title="http://bh2n34w2cbl44o7h4n566b3kafgrr57cdbebsecvoirz7m3c6dqpnzad.onion/favicon.ico">/favicon.ico</div>
+        <div>200</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.79s</div>
+      
+      </div>
+    </details>
+  
+  </div>
+</section>
+
+<section class="svc blk" id="svc-3">
+  <div class="head">
+    <svg viewBox="0 0 100 100" class="gauge" role="img" aria-label="exposure score 0"><circle cx="50" cy="50" r="42" fill="none" stroke="#2a2f45" stroke-width="9"/><circle cx="50" cy="50" r="42" fill="none" stroke="#34d399" stroke-width="9" stroke-linecap="round" stroke-dasharray="0.0 263.9" transform="rotate(-90 50 50)"/><text x="50" y="52" text-anchor="middle" class="g-num">0</text><text x="50" y="68" text-anchor="middle" class="g-sub">/ 100</text></svg>
+    <div style="flex:1;min-width:240px">
+      <h3>svc-hardened</h3>
+      <div class="meta">
+        <span class="chip">http://zeq4nw5whlvmvvn7xylklgnpu2tgvwdh7p6cb5up72mghp7xgxshf3qd.onion</span>
+        <span class="chip">v3</span>
+        <span class="chip">40 requests · 47.03 s</span>
+        <span class="chip">server: nginx</span><span class="chip">favicon_mmh3: -1861613723</span>
+      </div>
+    </div>
+    <span class="band Clean">Clean exposure</span>
+  </div>
+  <div class="body" style="padding-bottom:0"><p style="font-size:13.5px;color:#c4c8e4;font-style:italic">svc-hardened shows no confirmed information disclosure.</p></div>
+  
+  <div class="body" style="padding-top:0"><div class="hist">
+    <span style="font-size:20px;letter-spacing:1px">▁▁</span>
+    <span class="sub mono">0 → 0 across 2 scans</span>
+  </div></div>
+  <div class="body">
+  
+    
+    
+    
+      <div class="notice" style="background:#12372c;border-color:#1d4d3d;color:#c9f5e4"><b>No findings above Info.</b> Every enabled check ran and nothing leaked.</div>
+    
+    <div class="filters" data-for="f3">
+      <button class="on" data-s="all">All 1</button>
+      <button data-s="info">Info 1</button>
+    </div>
+    <div id="f3">
+    
+      <details class="f info" data-s="info" >
+        <summary><span class="badge info">info</span><span class="t">Server product name disclosed</span>
+          
+          <span class="cv">CVSS 0.0</span>
+          <span class="cv" title="display confidence, derived from validation tag">conf 95%<span class="conf-bar"><i style="width:95%"></i></span></span></summary>
+        <div class="fb">
+          <h5>Evidence</h5><pre>Server: nginx</pre>
+          
+          
+          <h5>Fix</h5><div class="fix">Informational: product name alone is low value.</div>
+          <h5>Reference</h5>
+          <div class="sub mono">headers.product · CWE-200 · CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N · http://zeq4nw5whlvmvvn7xylklgnpu2tgvwdh7p6cb5up72mghp7xgxshf3qd.onion/</div>
+        </div>
+      </details>
+    
+    </div>
+
+    <details style="margin-top:16px"><summary class="sub" style="cursor:pointer">Request log (40 requests, via tor)</summary>
+      
+      <div class="timeline" style="margin-top:10px">
+      
+        <div class="u" title="http://zeq4nw5whlvmvvn7xylklgnpu2tgvwdh7p6cb5up72mghp7xgxshf3qd.onion/">/</div>
+        <div>200</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:100.0%"></div>10.92s</div>
+      
+        <div class="u" title="http://zeq4nw5whlvmvvn7xylklgnpu2tgvwdh7p6cb5up72mghp7xgxshf3qd.onion/server-status">/server-status</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:7.967032967032967%"></div>0.87s</div>
+      
+        <div class="u" title="http://zeq4nw5whlvmvvn7xylklgnpu2tgvwdh7p6cb5up72mghp7xgxshf3qd.onion/server-info">/server-info</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:7.967032967032967%"></div>0.87s</div>
+      
+        <div class="u" title="http://zeq4nw5whlvmvvn7xylklgnpu2tgvwdh7p6cb5up72mghp7xgxshf3qd.onion/nginx-status">/nginx-status</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:7.783882783882784%"></div>0.85s</div>
+      
+        <div class="u" title="http://zeq4nw5whlvmvvn7xylklgnpu2tgvwdh7p6cb5up72mghp7xgxshf3qd.onion/nginx_status">/nginx_status</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:7.875457875457876%"></div>0.86s</div>
+      
+        <div class="u" title="http://zeq4nw5whlvmvvn7xylklgnpu2tgvwdh7p6cb5up72mghp7xgxshf3qd.onion/stub_status">/stub_status</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:7.6007326007326%"></div>0.83s</div>
+      
+        <div class="u" title="http://zeq4nw5whlvmvvn7xylklgnpu2tgvwdh7p6cb5up72mghp7xgxshf3qd.onion/onionleak-989a4b1fd62a">/onionleak-989a4b1fd62a</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:8.15018315018315%"></div>0.89s</div>
+      
+        <div class="u" title="http://zeq4nw5whlvmvvn7xylklgnpu2tgvwdh7p6cb5up72mghp7xgxshf3qd.onion/services.html">/services.html</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:7.783882783882784%"></div>0.85s</div>
+      
+        <div class="u" title="http://zeq4nw5whlvmvvn7xylklgnpu2tgvwdh7p6cb5up72mghp7xgxshf3qd.onion/about.html">/about.html</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:7.6923076923076925%"></div>0.84s</div>
+      
+        <div class="u" title="http://zeq4nw5whlvmvvn7xylklgnpu2tgvwdh7p6cb5up72mghp7xgxshf3qd.onion/contact.html">/contact.html</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:13.553113553113553%"></div>1.48s</div>
+      
+        <div class="u" title="http://zeq4nw5whlvmvvn7xylklgnpu2tgvwdh7p6cb5up72mghp7xgxshf3qd.onion/.git/HEAD">/.git/HEAD</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:7.875457875457876%"></div>0.86s</div>
+      
+        <div class="u" title="http://zeq4nw5whlvmvvn7xylklgnpu2tgvwdh7p6cb5up72mghp7xgxshf3qd.onion/.env">/.env</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:7.875457875457876%"></div>0.86s</div>
+      
+        <div class="u" title="http://zeq4nw5whlvmvvn7xylklgnpu2tgvwdh7p6cb5up72mghp7xgxshf3qd.onion/backup.zip">/backup.zip</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:7.783882783882784%"></div>0.85s</div>
+      
+        <div class="u" title="http://zeq4nw5whlvmvvn7xylklgnpu2tgvwdh7p6cb5up72mghp7xgxshf3qd.onion/backup.tar.gz">/backup.tar.gz</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:7.875457875457876%"></div>0.86s</div>
+      
+        <div class="u" title="http://zeq4nw5whlvmvvn7xylklgnpu2tgvwdh7p6cb5up72mghp7xgxshf3qd.onion/backup.sql">/backup.sql</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:13.095238095238095%"></div>1.43s</div>
+      
+        <div class="u" title="http://zeq4nw5whlvmvvn7xylklgnpu2tgvwdh7p6cb5up72mghp7xgxshf3qd.onion/db.sql">/db.sql</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:9.981684981684984%"></div>1.09s</div>
+      
+        <div class="u" title="http://zeq4nw5whlvmvvn7xylklgnpu2tgvwdh7p6cb5up72mghp7xgxshf3qd.onion/site.zip">/site.zip</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:7.783882783882784%"></div>0.85s</div>
+      
+        <div class="u" title="http://zeq4nw5whlvmvvn7xylklgnpu2tgvwdh7p6cb5up72mghp7xgxshf3qd.onion/www.zip">/www.zip</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:7.783882783882784%"></div>0.85s</div>
+      
+        <div class="u" title="http://zeq4nw5whlvmvvn7xylklgnpu2tgvwdh7p6cb5up72mghp7xgxshf3qd.onion/backup.tar">/backup.tar</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:7.6923076923076925%"></div>0.84s</div>
+      
+        <div class="u" title="http://zeq4nw5whlvmvvn7xylklgnpu2tgvwdh7p6cb5up72mghp7xgxshf3qd.onion/.htpasswd">/.htpasswd</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:7.783882783882784%"></div>0.85s</div>
+      
+        <div class="u" title="http://zeq4nw5whlvmvvn7xylklgnpu2tgvwdh7p6cb5up72mghp7xgxshf3qd.onion/phpinfo.php">/phpinfo.php</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:7.875457875457876%"></div>0.86s</div>
+      
+        <div class="u" title="http://zeq4nw5whlvmvvn7xylklgnpu2tgvwdh7p6cb5up72mghp7xgxshf3qd.onion/.svn/wc.db">/.svn/wc.db</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:8.333333333333334%"></div>0.91s</div>
+      
+        <div class="u" title="http://zeq4nw5whlvmvvn7xylklgnpu2tgvwdh7p6cb5up72mghp7xgxshf3qd.onion/.hg/hgrc">/.hg/hgrc</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:7.875457875457876%"></div>0.86s</div>
+      
+        <div class="u" title="http://zeq4nw5whlvmvvn7xylklgnpu2tgvwdh7p6cb5up72mghp7xgxshf3qd.onion/.DS_Store">/.DS_Store</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:7.783882783882784%"></div>0.85s</div>
+      
+        <div class="u" title="http://zeq4nw5whlvmvvn7xylklgnpu2tgvwdh7p6cb5up72mghp7xgxshf3qd.onion/robots.txt">/robots.txt</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:7.783882783882784%"></div>0.85s</div>
+      
+        <div class="u" title="http://zeq4nw5whlvmvvn7xylklgnpu2tgvwdh7p6cb5up72mghp7xgxshf3qd.onion/">/</div>
+        <div>200</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:7.783882783882784%"></div>0.85s</div>
+      
+        <div class="u" title="http://zeq4nw5whlvmvvn7xylklgnpu2tgvwdh7p6cb5up72mghp7xgxshf3qd.onion/uploads/">/uploads/</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:7.875457875457876%"></div>0.86s</div>
+      
+        <div class="u" title="http://zeq4nw5whlvmvvn7xylklgnpu2tgvwdh7p6cb5up72mghp7xgxshf3qd.onion/files/">/files/</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:10.164835164835166%"></div>1.11s</div>
+      
+        <div class="u" title="http://zeq4nw5whlvmvvn7xylklgnpu2tgvwdh7p6cb5up72mghp7xgxshf3qd.onion/images/">/images/</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:7.6923076923076925%"></div>0.84s</div>
+      
+        <div class="u" title="http://zeq4nw5whlvmvvn7xylklgnpu2tgvwdh7p6cb5up72mghp7xgxshf3qd.onion/img/">/img/</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:7.783882783882784%"></div>0.85s</div>
+      
+        <div class="u" title="http://zeq4nw5whlvmvvn7xylklgnpu2tgvwdh7p6cb5up72mghp7xgxshf3qd.onion/backup/">/backup/</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:9.706959706959706%"></div>1.06s</div>
+      
+        <div class="u" title="http://zeq4nw5whlvmvvn7xylklgnpu2tgvwdh7p6cb5up72mghp7xgxshf3qd.onion/backups/">/backups/</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:7.967032967032967%"></div>0.87s</div>
+      
+        <div class="u" title="http://zeq4nw5whlvmvvn7xylklgnpu2tgvwdh7p6cb5up72mghp7xgxshf3qd.onion/static/">/static/</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:8.333333333333334%"></div>0.91s</div>
+      
+        <div class="u" title="http://zeq4nw5whlvmvvn7xylklgnpu2tgvwdh7p6cb5up72mghp7xgxshf3qd.onion/assets/">/assets/</div>
+        <div>403</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:8.058608058608058%"></div>0.88s</div>
+      
+        <div class="u" title="http://zeq4nw5whlvmvvn7xylklgnpu2tgvwdh7p6cb5up72mghp7xgxshf3qd.onion/logs/">/logs/</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:8.058608058608058%"></div>0.88s</div>
+      
+        <div class="u" title="http://zeq4nw5whlvmvvn7xylklgnpu2tgvwdh7p6cb5up72mghp7xgxshf3qd.onion/old/">/old/</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:7.783882783882784%"></div>0.85s</div>
+      
+        <div class="u" title="http://zeq4nw5whlvmvvn7xylklgnpu2tgvwdh7p6cb5up72mghp7xgxshf3qd.onion/tmp/">/tmp/</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:7.6007326007326%"></div>0.83s</div>
+      
+        <div class="u" title="http://zeq4nw5whlvmvvn7xylklgnpu2tgvwdh7p6cb5up72mghp7xgxshf3qd.onion/assets/img/">/assets/img/</div>
+        <div>403</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:7.783882783882784%"></div>0.85s</div>
+      
+        <div class="u" title="http://zeq4nw5whlvmvvn7xylklgnpu2tgvwdh7p6cb5up72mghp7xgxshf3qd.onion/assets/img/cover.jpg">/assets/img/cover.jpg</div>
+        <div>200</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:12.179487179487179%"></div>1.33s</div>
+      
+        <div class="u" title="http://zeq4nw5whlvmvvn7xylklgnpu2tgvwdh7p6cb5up72mghp7xgxshf3qd.onion/favicon.ico">/favicon.ico</div>
+        <div>200</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:10.256410256410257%"></div>1.12s</div>
+      
+      </div>
+    </details>
+  
+  </div>
+</section>
+
+
+
+<div class="blk" id="evalsec">
+<h2>Evaluation against ground truth</h2>
+<table>
+  <tr><th>#</th><th>Success criterion</th><th>Target</th><th>Result</th><th></th></tr>
+  <tr><td>1</td><td>v3 compatibility</td><td>3 of 3 scanned (OnionScan: 0 of 3)</td><td>3 of 3</td>
+    <td class="pass">PASS</td></tr><tr><td>2</td><td>Detection rate (recall)</td><td>≥ 8 of 9 planted leaks</td><td>9 of 9 (100%)</td>
+    <td class="pass">PASS</td></tr><tr><td>3</td><td>False positives on hardened service</td><td>0 findings above Info</td><td>0</td>
+    <td class="pass">PASS</td></tr><tr><td>4</td><td>Virtual-host filtering</td><td>site1.com / site2.com downgraded</td><td>downgraded</td>
+    <td class="pass">PASS</td></tr><tr><td>5</td><td>Correlation</td><td>grouped, similarity ≥ 0.9</td><td>grouped</td>
+    <td class="pass">PASS</td></tr>
+</table>
+<h2 style="margin-top:30px">Per-leak results</h2>
+<table>
+  <tr><th>Service</th><th>Planted leak / control</th><th>Expected</th><th></th><th>Note</th></tr>
+  <tr><td class="mono">svc-apache-leaky</td><td>1. mod_status exposes backend IP 203.0.113.10 and clearnet domain</td><td class="mono">status.domain, status.public_ip</td>
+    <td><span class="res TP">TP</span></td><td></td></tr><tr><td class="mono">svc-apache-leaky</td><td>2. exposed /.git/ with developer email</td><td class="mono">files.git</td>
+    <td><span class="res TP">TP</span></td><td></td></tr><tr><td class="mono">svc-apache-leaky</td><td>3. Server: Apache/2.4.58 (Ubuntu) banner</td><td class="mono">headers.server_version</td>
+    <td><span class="res TP">TP</span></td><td></td></tr><tr><td class="mono">svc-apache-leaky</td><td>4. JPEG with EXIF GPS coordinates</td><td class="mono">content.exif_gps</td>
+    <td><span class="res TP">TP</span></td><td></td></tr><tr><td class="mono">svc-apache-leaky</td><td>virtual hosts site1.com / site2.com (false-positive trap)</td><td class="mono">≤ low</td>
+    <td><span class="res TN">TN</span></td><td>2 downgraded</td></tr><tr><td class="mono">svc-nginx-leaky</td><td>1. stub_status on /nginx_status</td><td class="mono">status.page</td>
+    <td><span class="res TP">TP</span></td><td></td></tr><tr><td class="mono">svc-nginx-leaky</td><td>2. Google Analytics G- ID + AdSense ca-pub- ID</td><td class="mono">tracking.adsense, tracking.ga4</td>
+    <td><span class="res TP">TP</span></td><td></td></tr><tr><td class="mono">svc-nginx-leaky</td><td>3. /.env with fake credentials</td><td class="mono">files.env</td>
+    <td><span class="res TP">TP</span></td><td></td></tr><tr><td class="mono">svc-nginx-leaky</td><td>4. Server: nginx/1.27.x version</td><td class="mono">headers.server_version</td>
+    <td><span class="res TP">TP</span></td><td></td></tr><tr><td class="mono">svc-nginx-leaky</td><td>5. reused Bitcoin address</td><td class="mono">content.wallet_btc</td>
+    <td><span class="res TP">TP</span></td><td></td></tr><tr><td class="mono">svc-hardened</td><td>hardened control</td><td class="mono">0 findings above Info</td>
+    <td><span class="res TN">TN</span></td><td>0 above Info</td></tr><tr><td class="mono">(cross-service)</td><td>operator correlation</td><td class="mono">svc-apache-leaky + svc-nginx-leaky</td>
+    <td><span class="res TP">TP</span></td><td></td></tr>
+</table>
+</div>
+
+
+<div class="foot blk" id="foot">
+  <b>Scope &amp; method.</b> Targets were supplied by the operator and are owned or authorised for testing. OnionLeak scans only the addresses it is given; it has no crawler and follows no links to other onion services.
+  Hostnames and IPs found on status pages are listed but never probed.
+  <b>Limits.</b> Default paths only; no JavaScript execution; HTTP on the given port only; a timeout is reported as incomplete, never as clean.
+  Severities follow the CY-443 weights (Critical 40 · High 25 · Medium 10 · Low 3 · Info 0, capped at 100); CVSS vectors are indicative.
+  Modules run: <span class="mono">status, headers, tracking, files, content</span>.
+</div>
+</div>
+<script>
+(function(){var m=/[?&]show=([\w-]+)/.exec(location.search);
+ if(m)document.querySelectorAll('.blk').forEach(function(b){if(b.id!==m[1])b.style.display='none'});})();
+document.querySelectorAll('.filters').forEach(function(bar){
+  var list=document.getElementById(bar.dataset.for);
+  bar.addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    bar.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});
+    list.querySelectorAll('details.f').forEach(function(d){
+      d.style.display=(b.dataset.s==='all'||d.dataset.s===b.dataset.s)?'':'none';});
+  });
+});
+window.addEventListener('load',function(){document.documentElement.setAttribute('data-h',document.documentElement.scrollHeight)});
+</script>
+</body></html>

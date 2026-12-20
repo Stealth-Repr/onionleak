@@ -1,0 +1,23 @@
+<section id="fix-rescan" class="light" data-transition="fade">
+<div class="presenter"><div class="who">Awad Ahmed</div>PRESENTER</div>
+<div class="eyebrow"><span class="dot"></span>Part 3 &middot; Awad Ahmed</div>
+<h2>The full find &rarr; fix &rarr; retest cycle</h2>
+<div style="display:flex;gap:48px;margin-top:40px;align-items:center">
+<img class="shot" src="/_blob/e4aca634729b0c93196f153a3ebb02c4" alt="Re-scan output showing resolved findings after the operator's fixes were applied, with the exposure score dropping" style="width:760px;height:auto;object-fit:contain;background:#11131f">
+<div style="flex:1">
+<div class="cards" style="flex-direction:column;gap:20px">
+<div class="card" style="display:flex;justify-content:space-between;align-items:center;padding:26px 32px">
+<div><h3 style="margin:0;font-size:22px">svc-apache-leaky</h3><p style="font-size:18px;margin-top:4px">.git removed, status page disabled</p></div>
+<div style="text-align:right;font-family:'Space Grotesk',sans-serif;font-weight:700"><span style="font-size:34px;color:var(--red-soft)">100</span><span style="font-size:22px;color:var(--muted-light)"> &rarr; </span><span style="font-size:34px;color:var(--green-soft)">35</span></div>
+</div>
+<div class="card" style="display:flex;justify-content:space-between;align-items:center;padding:26px 32px">
+<div><h3 style="margin:0;font-size:22px">svc-nginx-leaky</h3><p style="font-size:18px;margin-top:4px">.env removed, status page disabled</p></div>
+<div style="text-align:right;font-family:'Space Grotesk',sans-serif;font-weight:700"><span style="font-size:34px;color:var(--red-soft)">100</span><span style="font-size:22px;color:var(--muted-light)"> &rarr; </span><span style="font-size:34px;color:var(--amber)">70</span></div>
+</div>
+</div>
+<p style="margin-top:22px;font-size:20px">The remaining findings &mdash; version banner, GPS photo, analytics IDs &mdash; were deliberately left unfixed, and correctly remain.</p>
+</div>
+</div>
+<div class="footer"><span>OnionLeak &middot; Part 3 Awad Ahmed</span><span>14 / 15</span></div>
+<aside>After the operator applies fixes, we re-scan with --baseline and the tool shows exactly what resolved and what's still open. This closes the loop: find, fix, retest — the same workflow a real security team would follow.</aside>
+</section>

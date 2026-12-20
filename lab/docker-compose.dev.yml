@@ -1,0 +1,6 @@
+# Development override: also publish the web containers on localhost (NOT for the Tor demo).
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d --build
+services:
+  svc-apache-leaky: { ports: ["127.0.0.1:18081:80"], networks: [lab, egress] }
+  svc-nginx-leaky:  { ports: ["127.0.0.1:18082:80"], networks: [lab, egress] }
+  svc-hardened:     { ports: ["127.0.0.1:18083:80"], networks: [lab, egress] }

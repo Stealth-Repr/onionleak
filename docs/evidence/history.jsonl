@@ -1,0 +1,6 @@
+{"ts": "2026-12-20T11:38:52+00:00", "host": "tp4excjzuxc444gs6clr4ylanii4kp4tggqap4zjuh72ukdu3r5nwsad.onion", "label": "svc-apache-leaky", "score": 100, "band": "Critical"}
+{"ts": "2026-12-20T11:38:52+00:00", "host": "bh2n34w2cbl44o7h4n566b3kafgrr57cdbebsecvoirz7m3c6dqpnzad.onion", "label": "svc-nginx-leaky", "score": 100, "band": "Critical"}
+{"ts": "2026-12-20T11:38:52+00:00", "host": "zeq4nw5whlvmvvn7xylklgnpu2tgvwdh7p6cb5up72mghp7xgxshf3qd.onion", "label": "svc-hardened", "score": 0, "band": "Clean"}
+{"ts": "2026-12-20T11:40:51+00:00", "host": "tp4excjzuxc444gs6clr4ylanii4kp4tggqap4zjuh72ukdu3r5nwsad.onion", "label": "svc-apache-leaky", "score": 35, "band": "Moderate"}
+{"ts": "2026-12-20T11:40:51+00:00", "host": "bh2n34w2cbl44o7h4n566b3kafgrr57cdbebsecvoirz7m3c6dqpnzad.onion", "label": "svc-nginx-leaky", "score": 70, "band": "Critical"}
+{"ts": "2026-12-20T11:40:51+00:00", "host": "zeq4nw5whlvmvvn7xylklgnpu2tgvwdh7p6cb5up72mghp7xgxshf3qd.onion", "label": "svc-hardened", "score": 0, "band": "Clean"}

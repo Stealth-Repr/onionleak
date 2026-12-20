@@ -1,0 +1,34 @@
+<section id="architecture" data-transition="fade">
+<div class="presenter"><div class="who">Rubas Ali</div>PRESENTER</div>
+<div class="eyebrow"><span class="dot"></span>Part 1 &middot; Rubas Ali</div>
+<h2>The scan pipeline</h2>
+<div style="display:flex;align-items:stretch;gap:18px;margin-top:72px">
+<div class="card accent-purple fragment" style="flex:1;padding:32px 26px">
+<div class="mono" style="color:var(--purple-deep);font-size:22px">01</div>
+<h3 style="margin-top:10px;font-size:26px">Input &amp; validate</h3>
+<p style="font-size:21px">v3 regex <b>and</b> the embedded SHA3 checksum are checked before anything is sent.</p>
+</div>
+<div class="card accent-coral fragment" style="flex:1;padding:32px 26px">
+<div class="mono" style="color:#C2410C;font-size:22px">02</div>
+<h3 style="margin-top:10px;font-size:26px">Tor check</h3>
+<p style="font-size:21px">SOCKS5 handshake with 127.0.0.1:9050 before any probe is sent.</p>
+</div>
+<div class="card accent-teal fragment" style="flex:1;padding:32px 26px">
+<div class="mono" style="color:var(--teal);font-size:22px">03</div>
+<h3 style="margin-top:10px;font-size:26px">Session</h3>
+<p style="font-size:21px">One <span class="mono">socks5h://</span> session; DNS resolved inside Tor; 3 retries, back-off.</p>
+</div>
+<div class="card accent-purple fragment" style="flex:1;padding:32px 26px">
+<div class="mono" style="color:var(--purple-deep);font-size:22px">04</div>
+<h3 style="margin-top:10px;font-size:26px">Modules</h3>
+<p style="font-size:21px">6 modules share a context: soft-404 baseline, capped crawl (8 pages).</p>
+</div>
+<div class="card accent-coral fragment" style="flex:1;padding:32px 26px">
+<div class="mono" style="color:#C2410C;font-size:22px">05</div>
+<h3 style="margin-top:10px;font-size:26px">Score &amp; report</h3>
+<p style="font-size:21px">Correlate across targets, score 0&ndash;100, write terminal / JSON / HTML.</p>
+</div>
+</div>
+<div class="footer"><span>OnionLeak &middot; Part 1 Rubas Ali</span><span>3 / 15</span></div>
+<aside>I'm Rubas — I'll walk through how the tool is actually built. Five stages: validate the address including its checksum, confirm Tor is actually up before touching the target, open one Tor-routed session per target, run the modules, then score and report. Every request is logged with its circuit time so we can show real three-hop Tor traffic later.</aside>
+</section>

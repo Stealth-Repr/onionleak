@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OnionLeak report · 2026-12-20</title>
+<style>
+:root{
+  --bg:#0b0d17;--panel:#131627;--panel2:#191d33;--line:#262b47;--text:#e6e8f5;--mute:#8b91b3;
+  --accent:#a78bfa;--accent2:#34d399;
+  --critical:#e11d48;--high:#f87171;--medium:#fb923c;--low:#fbbf24;--info:#60a5fa;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#2a1f55 0,transparent 60%),var(--bg);
+  color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:1120px;margin:0 auto;padding:32px 22px 80px}
+header.top{display:flex;gap:18px;align-items:center;margin-bottom:26px}
+.logo{width:58px;height:58px;flex:none}
+h1{margin:0;font-size:30px;letter-spacing:-.5px}
+h1 span{color:var(--accent)}
+.sub{color:var(--mute);font-size:13px}
+h2{margin:44px 0 14px;font-size:20px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:6px;height:20px;border-radius:3px;background:linear-gradient(var(--accent),var(--accent2))}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.tile b{display:block;font-size:30px;line-height:1.1}
+.tile small{color:var(--mute)}
+.tile.c b{color:var(--critical)}.tile.h b{color:var(--high)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;gap:16px;align-items:center}
+.card h3{margin:0 0 2px;font-size:17px}
+.card .addr{font:12px var(--mono);color:var(--mute);word-break:break-all}
+.gauge{width:104px;height:104px;flex:none}
+.g-num{fill:var(--text);font:700 26px system-ui}.g-sub{fill:var(--mute);font:10px system-ui}
+.band{display:inline-block;margin:6px 0;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;background:#232845}
+.band.Clean{background:#12372c;color:#6ee7b7}.band.Low{background:#3b3414;color:var(--low)}
+.band.Moderate{background:#3d2a14;color:var(--medium)}.band.High{background:#401c1f;color:var(--high)}
+.band.Critical{background:#4c0f20;color:#fda4af}
+.bar{display:flex;height:8px;border-radius:5px;overflow:hidden;background:#232845;margin-top:8px;min-width:150px}
+.bar i{display:block;height:100%}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:6px}
+.badge{display:inline-block;padding:1px 9px;border-radius:6px;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#0b0d17}
+.badge.critical{background:var(--critical);color:#fff}.badge.high{background:var(--high)}
+.badge.medium{background:var(--medium)}.badge.low{background:var(--low)}.badge.info{background:var(--info)}
+.svc{background:var(--panel);border:1px solid var(--line);border-radius:18px;margin:18px 0;overflow:hidden}
+.svc>.head{display:flex;gap:18px;align-items:center;padding:18px 22px;background:var(--panel2);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.svc>.head .gauge{width:84px;height:84px}
+.svc>.head h3{margin:0;font-size:20px}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.chip{font:12px var(--mono);background:#232845;border-radius:6px;padding:2px 8px;color:#c4c8e4}
+.body{padding:8px 22px 18px}
+.notice{margin:14px 0;padding:10px 14px;border-radius:10px;background:#3d2a14;border:1px solid #5c3d17;color:#fcd9a8;font-size:13px}
+.notice.bad{background:#401c1f;border-color:#6a2a2f;color:#fecaca}
+.filters{display:flex;gap:8px;margin:14px 0 4px;flex-wrap:wrap}
+.filters button{background:#1d2140;border:1px solid var(--line);color:var(--text);border-radius:99px;padding:3px 13px;cursor:pointer;font-size:12px}
+.filters button.on{background:var(--accent);color:#120c2b;border-color:var(--accent);font-weight:700}
+details.f{border:1px solid var(--line);border-left:4px solid var(--info);border-radius:10px;margin:9px 0;background:#10132200}
+details.f.critical{border-left-color:var(--critical)}details.f.high{border-left-color:var(--high)}
+details.f.medium{border-left-color:var(--medium)}details.f.low{border-left-color:var(--low)}
+details.f summary{cursor:pointer;padding:10px 14px;display:flex;gap:10px;align-items:center;list-style:none}
+details.f summary::-webkit-details-marker{display:none}
+details.f summary .t{flex:1;font-weight:600}
+details.f summary .cv{font:12px var(--mono);color:var(--mute)}
+.fb{padding:2px 16px 14px;border-top:1px dashed var(--line)}
+.fb h5{margin:12px 0 4px;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--mute)}
+pre{margin:0;padding:10px 12px;background:#0a0c16;border:1px solid var(--line);border-radius:8px;overflow:auto;font:12.5px/1.5 var(--mono);white-space:pre-wrap;word-break:break-word;color:#d7dbf5}
+.fix{background:#0f2a22;border:1px solid #1d4d3d;border-radius:8px;padding:9px 12px;color:#c9f5e4}
+.tag{font-size:11px;padding:1px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
+.tag.warn{color:var(--medium);border-color:#5c3d17}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.8px}
+.mono{font-family:var(--mono)}
+.pass{color:#6ee7b7;font-weight:700}.fail{color:var(--high);font-weight:700}
+.res{display:inline-block;min-width:30px;text-align:center;border-radius:6px;font-weight:700;font-size:12px;padding:1px 6px}
+.res.TP,.res.TN{background:#12372c;color:#6ee7b7}.res.FP,.res.FN{background:#401c1f;color:var(--high)}
+.timeline{display:grid;grid-template-columns:minmax(0,1fr) 70px 160px;gap:4px 12px;font:12px var(--mono);align-items:center}
+.timeline .u{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#c4c8e4}
+.tl{height:7px;border-radius:4px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.cluster{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:10px 0}
+.nodes{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.node{background:#232845;border:1px solid var(--accent);border-radius:10px;padding:5px 12px;font-weight:600}
+.link{color:var(--accent);font-size:20px}
+.delta{display:flex;gap:10px;align-items:center;font-size:22px;font-weight:700}
+.delta .a{color:var(--high)}.delta .b{color:#6ee7b7}
+.foot{margin-top:50px;color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);padding-top:16px}
+@media print{body{background:#fff;color:#000}.svc,.card,.tile{border-color:#ccc}}
+</style>
+</head>
+<body><div class="wrap">
+
+<header class="top">
+  <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+    <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#34d399"/></linearGradient></defs>
+    <path d="M32 6c3 8 14 12 14 27a14 14 0 0 1-28 0C18 18 29 14 32 6z" fill="none" stroke="url(#lg)" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M32 14c1.5 6 7 9 7 19a7 7 0 0 1-14 0c0-10 5.500-13 7-19z" fill="none" stroke="url(#lg)" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="32" cy="38" r="3" fill="#34d399"/>
+    <path d="M44 48l12 10" stroke="#f87171" stroke-width="4" stroke-linecap="round"/><circle cx="41" cy="45" r="6" fill="none" stroke="#f87171" stroke-width="3.500"/>
+  </svg>
+  <div>
+    <h1>Onion<span>Leak</span> <small style="font-size:14px;color:var(--mute);font-weight:400">v1.0.0</small></h1>
+    <div class="sub">Information-disclosure &amp; attack-surface report · generated 2026-12-20T08:49:52+00:00 · 39.7 s · proxy socks5h://127.0.0.1:9050</div>
+  </div>
+</header>
+
+<div class="blk" id="overview">
+<div class="tiles">
+  <div class="tile"><b>1<small style="font-size:16px"> / 1</small></b><small>services scanned</small></div>
+  <div class="tile c"><b>0</b><small>critical findings</small></div>
+  <div class="tile h"><b>4</b><small>high findings</small></div>
+  <div class="tile"><b>2</b><small>medium</small></div>
+  <div class="tile"><b>0</b><small>low</small></div>
+  <div class="tile"><b>100</b><small>highest exposure score</small></div>
+</div>
+
+<h2>Services</h2>
+<div class="grid">
+
+  <a class="card" href="#svc-1" style="text-decoration:none;color:inherit">
+    <svg viewBox="0 0 100 100" class="gauge" role="img" aria-label="exposure score 100"><circle cx="50" cy="50" r="42" fill="none" stroke="#2a2f45" stroke-width="9"/><circle cx="50" cy="50" r="42" fill="none" stroke="#e11d48" stroke-width="9" stroke-linecap="round" stroke-dasharray="263.9 263.9" transform="rotate(-90 50 50)"/><text x="50" y="52" text-anchor="middle" class="g-num">100</text><text x="50" y="68" text-anchor="middle" class="g-sub">/ 100</text></svg>
+    <div style="min-width:0;flex:1">
+      <h3>au.edu.pk</h3>
+      <div class="addr">au.edu.pk</div>
+      
+        <span class="band Critical">Critical exposure</span>
+        
+        <div class="bar"><i style="width:57.142857142857146%;background:var(--high)"></i><i style="width:28.571428571428573%;background:var(--medium)"></i></div>
+        <div class="legend"><span><b style="color:var(--high)">4</b> high</span><span><b style="color:var(--medium)">2</b> medium</span><span><b style="color:var(--info)">1</b> info</span></div>
+      
+    </div>
+  </a>
+
+</div>
+
+
+
+</div>
+
+
+<h2 class="blk" id="findh">Findings by service</h2>
+
+<section class="svc blk" id="svc-1">
+  <div class="head">
+    <svg viewBox="0 0 100 100" class="gauge" role="img" aria-label="exposure score 100"><circle cx="50" cy="50" r="42" fill="none" stroke="#2a2f45" stroke-width="9"/><circle cx="50" cy="50" r="42" fill="none" stroke="#e11d48" stroke-width="9" stroke-linecap="round" stroke-dasharray="263.9 263.9" transform="rotate(-90 50 50)"/><text x="50" y="52" text-anchor="middle" class="g-num">100</text><text x="50" y="68" text-anchor="middle" class="g-sub">/ 100</text></svg>
+    <div style="flex:1;min-width:240px">
+      <h3>au.edu.pk</h3>
+      <div class="meta">
+        <span class="chip">https://au.edu.pk</span>
+        <span class="chip">clearnet</span>
+        <span class="chip">57 requests · 39.7 s</span>
+        <span class="chip">server: Microsoft-IIS/10.0</span><span class="chip">x-powered-by: ASP.NET</span>
+      </div>
+    </div>
+    <span class="band Critical">Critical exposure</span>
+  </div>
+  <div class="body">
+  
+    
+    
+    
+    <div class="filters" data-for="f1">
+      <button class="on" data-s="all">All 7</button>
+      <button data-s="high">High 4</button><button data-s="medium">Medium 2</button><button data-s="info">Info 1</button>
+    </div>
+    <div id="f1">
+    
+      <details class="f high" data-s="high" open>
+        <summary><span class="badge high">high</span><span class="t">Email address published on the page</span>
+          
+          <span class="cv">CVSS 7.5</span></summary>
+        <div class="fb">
+          <h5>Evidence</h5><pre>info@au.edu.pk   «…slamabad &lt;/a&gt;&lt;a href=&#34;#&#34;&gt;&lt;span class=&#34;footer-info-icon&#34;&gt;&lt;i class=&#34;fa-solid fa-envelope&#34;&gt;&lt;/i&gt;&lt;/span&gt; info@au.edu.pk&lt;/a&gt;&lt;a href=&#34;#&#34;&gt;&lt;span class=&#34;footer-info-icon&#34;&gt;&lt;i class=&#34;fa-solid fa-envelope&#34;&gt;&lt;/i&gt;&lt;/s…»</pre>
+          
+          <h5>Fix</h5><div class="fix">Use a dedicated, unlinkable mailbox (or a PGP-only contact) for onion services.</div>
+          <h5>Reference</h5>
+          <div class="sub mono">content.email · CWE-359 · CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N · https://au.edu.pk/</div>
+        </div>
+      </details>
+    
+      <details class="f high" data-s="high" open>
+        <summary><span class="badge high">high</span><span class="t">Email address published on the page</span>
+          
+          <span class="cv">CVSS 7.5</span></summary>
+        <div class="fb">
+          <h5>Evidence</h5><pre>verification@au.edu.pk   «…au.edu.pk&lt;/a&gt;&lt;a href=&#34;#&#34;&gt;&lt;span class=&#34;footer-info-icon&#34;&gt;&lt;i class=&#34;fa-solid fa-envelope&#34;&gt;&lt;/i&gt;&lt;/span&gt; verification@au.edu.pk&lt;/a&gt;&lt;/div&gt;…»</pre>
+          
+          <h5>Fix</h5><div class="fix">Use a dedicated, unlinkable mailbox (or a PGP-only contact) for onion services.</div>
+          <h5>Reference</h5>
+          <div class="sub mono">content.email · CWE-359 · CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N · https://au.edu.pk/</div>
+        </div>
+      </details>
+    
+      <details class="f high" data-s="high" open>
+        <summary><span class="badge high">high</span><span class="t">Email address published on the page</span>
+          
+          <span class="cv">CVSS 7.5</span></summary>
+        <div class="fb">
+          <h5>Evidence</h5><pre>infomail@au.edu.pk   «…ontact me-2&#34;&gt;&lt;i class=&#34;fa-solid fa-envelope ResponsiveContact&#34;&gt;&lt;/i&gt; &lt;span class=&#34;ResponsiveContact&#34;&gt;infomail@au.edu.pk&lt;/span&gt; &lt;/a&gt;&lt;a href=&#34;#&#34; class=&#34;professor-contact&#34;&gt;&lt;i class=&#34;fa-solid fa-phone-volu…»</pre>
+          
+          <h5>Fix</h5><div class="fix">Use a dedicated, unlinkable mailbox (or a PGP-only contact) for onion services.</div>
+          <h5>Reference</h5>
+          <div class="sub mono">content.email · CWE-359 · CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N · https://au.edu.pk/</div>
+        </div>
+      </details>
+    
+      <details class="f high" data-s="high" open>
+        <summary><span class="badge high">high</span><span class="t">Google Search Console verification token</span>
+          
+          <span class="cv">CVSS 8.6</span></summary>
+        <div class="fb">
+          <h5>Evidence</h5><pre>Google site verification ID 3CbmFSvz11QJhRP_DdESUeQhvCnzckwpdnZEV0fcdgc   «&lt;meta name=&#34;google-site-verification&#34; content=&#34;3CbmFSvz11QJhRP_DdESUeQhvCnzckwpdnZEV0fcdgc&#34; /&gt;»</pre>
+          
+          <h5>Fix</h5><div class="fix">Remove the verification meta tag; it ties this site to a Google account that owns other domains.</div>
+          <h5>Reference</h5>
+          <div class="sub mono">tracking.gsv · CWE-359 · CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N · https://au.edu.pk/</div>
+        </div>
+      </details>
+    
+      <details class="f medium" data-s="medium" >
+        <summary><span class="badge medium">medium</span><span class="t">Image metadata reveals device or author</span>
+          
+          <span class="cv">CVSS 5.3</span></summary>
+        <div class="fb">
+          <h5>Evidence</h5><pre>/assets/images/AUH11Campus_1.jpg: author: Administrator</pre>
+          
+          <h5>Fix</h5><div class="fix">Strip metadata with `exiftool -all=`.</div>
+          <h5>Reference</h5>
+          <div class="sub mono">content.exif_device · CWE-200 · CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N · https://au.edu.pk/assets/images/AUH11Campus_1.jpg</div>
+        </div>
+      </details>
+    
+      <details class="f medium" data-s="medium" >
+        <summary><span class="badge medium">medium</span><span class="t">Exact software version disclosed</span>
+          
+          <span class="cv">CVSS 5.3</span></summary>
+        <div class="fb">
+          <h5>Evidence</h5><pre>Server: Microsoft-IIS/10.0</pre>
+          
+          <h5>Fix</h5><div class="fix">Hide versions: Nginx `server_tokens off;`, Apache `ServerTokens Prod` and `ServerSignature Off`, PHP `expose_php = Off`.</div>
+          <h5>Reference</h5>
+          <div class="sub mono">headers.server_version · CWE-200 · CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N · https://au.edu.pk/</div>
+        </div>
+      </details>
+    
+      <details class="f info" data-s="info" >
+        <summary><span class="badge info">info</span><span class="t">Server product name disclosed</span>
+          
+          <span class="cv">CVSS 0.0</span></summary>
+        <div class="fb">
+          <h5>Evidence</h5><pre>X-Powered-By: ASP.NET</pre>
+          
+          <h5>Fix</h5><div class="fix">Informational: product name alone is low value.</div>
+          <h5>Reference</h5>
+          <div class="sub mono">headers.product · CWE-200 · CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N · https://au.edu.pk/</div>
+        </div>
+      </details>
+    
+    </div>
+
+    <details style="margin-top:16px"><summary class="sub" style="cursor:pointer">Request log (57 requests, via direct)</summary>
+      
+      <div class="timeline" style="margin-top:10px">
+      
+        <div class="u" title="https://au.edu.pk/">/</div>
+        <div>200</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.39s</div>
+      
+        <div class="u" title="https://au.edu.pk/server-status">/server-status</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.03s</div>
+      
+        <div class="u" title="https://au.edu.pk/server-info">/server-info</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.06s</div>
+      
+        <div class="u" title="https://au.edu.pk/nginx-status">/nginx-status</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.04s</div>
+      
+        <div class="u" title="https://au.edu.pk/nginx_status">/nginx_status</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.04s</div>
+      
+        <div class="u" title="https://au.edu.pk/stub_status">/stub_status</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.04s</div>
+      
+        <div class="u" title="https://au.edu.pk/onionleak-cf89bac90224">/onionleak-cf89bac90224</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.03s</div>
+      
+        <div class="u" title="https://au.edu.pk/assets/js/myScript.js">/assets/js/myScript.js</div>
+        <div>200</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.03s</div>
+      
+        <div class="u" title="https://au.edu.pk/assets/js/vendor/jquery-3.7.1.min.js">/assets/js/vendor/jquery-3.7.1.min.js</div>
+        <div>200</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.03s</div>
+      
+        <div class="u" title="https://au.edu.pk/assets/js/swiper-bundle.min.js">/assets/js/swiper-bundle.min.js</div>
+        <div>200</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.04s</div>
+      
+        <div class="u" title="https://au.edu.pk/assets/js/bootstrap.min.js">/assets/js/bootstrap.min.js</div>
+        <div>200</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.03s</div>
+      
+        <div class="u" title="https://au.edu.pk/assets/js/jquery.magnific-popup.min.js">/assets/js/jquery.magnific-popup.min.js</div>
+        <div>200</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.03s</div>
+      
+        <div class="u" title="https://au.edu.pk/.git/HEAD">/.git/HEAD</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.03s</div>
+      
+        <div class="u" title="https://au.edu.pk/.env">/.env</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.14s</div>
+      
+        <div class="u" title="https://au.edu.pk/backup.zip">/backup.zip</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.03s</div>
+      
+        <div class="u" title="https://au.edu.pk/backup.tar.gz">/backup.tar.gz</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.04s</div>
+      
+        <div class="u" title="https://au.edu.pk/backup.sql">/backup.sql</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.03s</div>
+      
+        <div class="u" title="https://au.edu.pk/db.sql">/db.sql</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.03s</div>
+      
+        <div class="u" title="https://au.edu.pk/site.zip">/site.zip</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.03s</div>
+      
+        <div class="u" title="https://au.edu.pk/www.zip">/www.zip</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.03s</div>
+      
+        <div class="u" title="https://au.edu.pk/backup.tar">/backup.tar</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.05s</div>
+      
+        <div class="u" title="https://au.edu.pk/.htpasswd">/.htpasswd</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.03s</div>
+      
+        <div class="u" title="https://au.edu.pk/phpinfo.php">/phpinfo.php</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.04s</div>
+      
+        <div class="u" title="https://au.edu.pk/.svn/wc.db">/.svn/wc.db</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.04s</div>
+      
+        <div class="u" title="https://au.edu.pk/.hg/hgrc">/.hg/hgrc</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.05s</div>
+      
+        <div class="u" title="https://au.edu.pk/.DS_Store">/.DS_Store</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.04s</div>
+      
+        <div class="u" title="https://au.edu.pk/robots.txt">/robots.txt</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.03s</div>
+      
+        <div class="u" title="https://au.edu.pk/">/</div>
+        <div>200</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.1s</div>
+      
+        <div class="u" title="https://au.edu.pk/uploads/">/uploads/</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.13s</div>
+      
+        <div class="u" title="https://au.edu.pk/files/">/files/</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.03s</div>
+      
+        <div class="u" title="https://au.edu.pk/images/">/images/</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.03s</div>
+      
+        <div class="u" title="https://au.edu.pk/img/">/img/</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.04s</div>
+      
+        <div class="u" title="https://au.edu.pk/backup/">/backup/</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.03s</div>
+      
+        <div class="u" title="https://au.edu.pk/backups/">/backups/</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.03s</div>
+      
+        <div class="u" title="https://au.edu.pk/static/">/static/</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.03s</div>
+      
+        <div class="u" title="https://au.edu.pk/assets/">/assets/</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.03s</div>
+      
+        <div class="u" title="https://au.edu.pk/logs/">/logs/</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.03s</div>
+      
+        <div class="u" title="https://au.edu.pk/old/">/old/</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.03s</div>
+      
+        <div class="u" title="https://au.edu.pk/tmp/">/tmp/</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.03s</div>
+      
+        <div class="u" title="https://au.edu.pk/assets/images/">/assets/images/</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.04s</div>
+      
+        <div class="u" title="https://au.edu.pk/assets/images/Events/">/assets/images/Events/</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.04s</div>
+      
+        <div class="u" title="https://au.edu.pk/Pages/AUInfo/pdf/">/Pages/AUInfo/pdf/</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.03s</div>
+      
+        <div class="u" title="https://au.edu.pk/assets/images/Linkages/">/assets/images/Linkages/</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.04s</div>
+      
+        <div class="u" title="https://au.edu.pk/assets/img/shape/">/assets/img/shape/</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.04s</div>
+      
+        <div class="u" title="https://au.edu.pk/assets/images/Faculties/">/assets/images/Faculties/</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.29s</div>
+      
+        <div class="u" title="https://au.edu.pk/assets/images/Campuses/">/assets/images/Campuses/</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.03s</div>
+      
+        <div class="u" title="https://au.edu.pk/assets/images/Affiliated Institutes/">/assets/images/Affiliated Institutes/</div>
+        <div>404</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.04s</div>
+      
+        <div class="u" title="https://au.edu.pk/assets/images/au.png">/assets/images/au.png</div>
+        <div>200</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:22.942113648433352%"></div>4.32s</div>
+      
+        <div class="u" title="https://au.edu.pk/assets/images/AULogoBlue.png">/assets/images/AULogoBlue.png</div>
+        <div>200</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.44s</div>
+      
+        <div class="u" title="https://au.edu.pk/assets/images/right-icon.svg">/assets/images/right-icon.svg</div>
+        <div>200</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.03s</div>
+      
+        <div class="u" title="https://au.edu.pk/assets/images/islamabad.jpg">/assets/images/islamabad.jpg</div>
+        <div>200</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:9.346787041954329%"></div>1.76s</div>
+      
+        <div class="u" title="https://au.edu.pk/assets/images/AUH11Campus_1.jpg">/assets/images/AUH11Campus_1.jpg</div>
+        <div>200</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.17s</div>
+      
+        <div class="u" title="https://au.edu.pk/assets/images/kamra.jpg">/assets/images/kamra.jpg</div>
+        <div>200</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:5.204460966542752%"></div>0.98s</div>
+      
+        <div class="u" title="https://au.edu.pk/assets/images/multan.jpg?v=W39fcq5WF6L7tQR-m5RYCzovnz8XKjDIDtNLxtWOEsU">/assets/images/multan.jpg?v=W39fcq5WF6L7tQR-m5RYCzovnz8XKjDIDtNLxtWOEsU</div>
+        <div>200</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:26.44715878916623%"></div>4.98s</div>
+      
+        <div class="u" title="https://au.edu.pk/assets/images/kharian_Campus.png">/assets/images/kharian_Campus.png</div>
+        <div>200</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:100.0%"></div>18.83s</div>
+      
+        <div class="u" title="https://au.edu.pk/assets/images/AU_Karachi_Campus_1.jpeg">/assets/images/AU_Karachi_Campus_1.jpeg</div>
+        <div>200</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:4%"></div>0.27s</div>
+      
+        <div class="u" title="https://au.edu.pk/assets/images/BAHU_CAMPUS_S2.jpg">/assets/images/BAHU_CAMPUS_S2.jpg</div>
+        <div>200</div>
+        <div style="display:flex;gap:6px;align-items:center"><div class="tl" style="width:27.190653212958047%"></div>5.12s</div>
+      
+      </div>
+    </details>
+  
+  </div>
+</section>
+
+
+
+
+<div class="foot blk" id="foot">
+  <b>Scope &amp; method.</b> Targets were supplied by the operator and are owned or authorised for testing. Clearnet scanning enabled under explicit authorisation by d4. OnionLeak scans only the addresses it is given; it has no crawler and follows no links to other onion services.
+  Hostnames and IPs found on status pages are listed but never probed.
+  <b>Limits.</b> Default paths only; no JavaScript execution; HTTP on the given port only; a timeout is reported as incomplete, never as clean.
+  Severities follow the CY-443 weights (Critical 40 · High 25 · Medium 10 · Low 3 · Info 0, capped at 100); CVSS vectors are indicative.
+  Modules run: <span class="mono">status, headers, tracking, files, content</span>.
+</div>
+</div>
+<script>
+(function(){var m=/[?&]show=([\w-]+)/.exec(location.search);
+ if(m)document.querySelectorAll('.blk').forEach(function(b){if(b.id!==m[1])b.style.display='none'});})();
+document.querySelectorAll('.filters').forEach(function(bar){
+  var list=document.getElementById(bar.dataset.for);
+  bar.addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    bar.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});
+    list.querySelectorAll('details.f').forEach(function(d){
+      d.style.display=(b.dataset.s==='all'||d.dataset.s===b.dataset.s)?'':'none';});
+  });
+});
+window.addEventListener('load',function(){document.documentElement.setAttribute('data-h',document.documentElement.scrollHeight)});
+</script>
+</body></html>

@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+
+# Tor hidden-service private keys and local lab state — never publish these
+.tor-lab/
+
+# reproducible scan output at repo root (regenerate with `onionleak scan`)
+/report.json
+/report.html
+/after.json
+/after.html
+/result.json
+/result.html

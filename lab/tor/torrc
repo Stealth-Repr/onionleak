@@ -1,0 +1,17 @@
+# One Tor process publishes three v3 hidden services. SocksPort is disabled: this container only
+# serves; the scanner uses the Tor client on the Kali host (127.0.0.1:9050).
+DataDirectory /var/lib/tor
+SocksPort 0
+Log notice stdout
+
+HiddenServiceDir /var/lib/tor/hs/svc-apache-leaky/
+HiddenServiceVersion 3
+HiddenServicePort 80 svc-apache-leaky:80
+
+HiddenServiceDir /var/lib/tor/hs/svc-nginx-leaky/
+HiddenServiceVersion 3
+HiddenServicePort 80 svc-nginx-leaky:80
+
+HiddenServiceDir /var/lib/tor/hs/svc-hardened/
+HiddenServiceVersion 3
+HiddenServicePort 80 svc-hardened:80

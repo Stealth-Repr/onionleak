@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+.r1 {color: #f4005f; text-decoration-color: #f4005f; font-weight: bold}
+.r2 {color: #727272; text-decoration-color: #727272}
+.r3 {color: #98e024; text-decoration-color: #98e024}
+.r4 {font-weight: bold}
+.r5 {color: #f4005f; text-decoration-color: #f4005f}
+.r6 {font-style: italic}
+.r7 {color: #ff8700; text-decoration-color: #ff8700}
+.r8 {color: #58d1eb; text-decoration-color: #58d1eb}
+.r9 {color: #727272; text-decoration-color: #727272; font-style: italic}
+.r10 {color: #fd971f; text-decoration-color: #fd971f}
+body {
+    color: #d9d9d9;
+    background-color: #0c0c0c;
+}
+</style>
+</head>
+<body>
+    <pre style="font-family:Menlo,'DejaVu Sans Mono',consolas,'Courier New',monospace"><code style="font-family:inherit">
+<span class="r1">  ___        _             _</span>
+<span class="r1"> / _ \ _ __ (_) ___  _ __ | |    ___  __ _| | __</span>
+<span class="r1">| | | | &#x27;_ \| |/ _ \| &#x27;_ \| |   / _ \/ _` | |/ /</span>
+<span class="r1">| |_| | | | | | (_) | | | | |__|  __/ (_| |   &lt;</span>
+<span class="r1"> \___/|_| |_|_|\___/|_| |_|_____\___|\__,_|_|\_\</span>
+  <span class="r2">information-disclosure scanner for Tor v3 onion services · v1.0.0</span>
+
+<span class="r3">✓</span> Tor SOCKS proxy at 127.0.0.1:9050: SOCKS5 proxy answered
+<span class="r2">scope: 3 target(s) · modules: status, headers, tracking, files, content · timeout 60s × 4 tries</span>
+<span class="r2">Authorised targets only: services you own or have written permission to test (PECA 2016). OnionLeak does not crawl and does not follow links to other services.</span>
+
+<span class="r4">svc-apache-leaky</span>  <span class="r2">http://tp4excjzuxc444gs6clr4ylanii4kp4tggqap4zjuh72ukdu3r5nwsad.onion</span> <span class="r5">────────────────────────────────────────────────────────────────────────</span>
+<span class="r4">svc-nginx-leaky</span>  <span class="r2">http://bh2n34w2cbl44o7h4n566b3kafgrr57cdbebsecvoirz7m3c6dqpnzad.onion</span> <span class="r5">─────────────────────────────────────────────────────────────────────────</span>
+<span class="r4">svc-hardened</span>  <span class="r2">http://zeq4nw5whlvmvvn7xylklgnpu2tgvwdh7p6cb5up72mghp7xgxshf3qd.onion</span> <span class="r5">────────────────────────────────────────────────────────────────────────────</span>
+<span class="r2">looked up 2 disclosed version(s) against the NVD (direct connection, not through Tor; this is OnionLeak&#x27;s own research query, not a probe of the target)</span>
+
+<span class="r6">svc-apache-leaky discloses information that can unmask its real infrastructure through 2 independent channels: page content or image metadata, its response </span>
+<span class="r6">headers. The single most severe issue is &quot;Image contains GPS coordinates (EXIF)&quot; (high, CVSS 7.5). It is also linked to svc-nginx-leaky with 98% evidence </span>
+<span class="r6">strength, indicating a shared operator.</span>
+<span class="r4">svc-apache-leaky  </span><span class="r7">exposure 35/100  [Moderate]</span>                                                                                                                   
+╭────────┬────────────────────────────────────────────────────────────────────┬────────────────────────────────────────────────────────────────────────────────╮
+│<span class="r4"> Sev    </span>│<span class="r4"> Finding                                                            </span>│<span class="r4"> Evidence                                                                       </span>│
+├────────┼────────────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────────────────────────────┤
+│ <span class="r1">HIGH  </span> │ Image contains GPS coordinates (EXIF)                              │ /assets/img/warehouse.jpg: GPS 48.8584, 2.2945 (Canon EOS 250D · 2026:03:14    │
+│        │                                                                    │ 09:12:44)                                                                      │
+│ <span class="r7">MEDIUM</span> │ Exact software version disclosed <span class="r1">CVE-2023-43622</span> <span class="r2">(CVSS 7.5) +2 more</span> │ Server: Apache/2.4.58 (Ubuntu)                                                 │
+│ <span class="r8">INFO  </span> │ Services appear to share an operator                               │ Likely the same operator as: svc-nginx-leaky <span class="r2">(+2 lines)</span>                        │
+╰────────┴────────────────────────────────────────────────────────────────────┴────────────────────────────────────────────────────────────────────────────────╯
+
+<span class="r6">svc-nginx-leaky discloses information that can unmask its real infrastructure through 3 independent channels: shared analytics/advertising identifiers, its </span>
+<span class="r6">response headers, page content or image metadata. The single most severe issue is &quot;Google AdSense publisher ID links this service to a payout account&quot; (high, </span>
+<span class="r6">CVSS 8.6). It is also linked to svc-apache-leaky with 98% evidence strength, indicating a shared operator.</span>
+<span class="r4">svc-nginx-leaky  </span><span class="r1">exposure 70/100  [Critical]</span>                                                                                                                    
+╭────────┬────────────────────────────────────────────────────────────────────┬────────────────────────────────────────────────────────────────────────────────╮
+│<span class="r4"> Sev    </span>│<span class="r4"> Finding                                                            </span>│<span class="r4"> Evidence                                                                       </span>│
+├────────┼────────────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────────────────────────────┤
+│ <span class="r1">HIGH  </span> │ Google AdSense publisher ID links this service to a payout account │ Google AdSense ID ca-pub-1234567890123456   «&lt;script async                     │
+│        │                                                                    │ src=&quot;https://pagead2.googlesynd                                                │
+│ <span class="r1">HIGH  </span> │ Google Analytics 4 ID links this service to a clearnet account     │ Google Analytics 4 ID G-LAB0DEMO42   «&lt;script async                            │
+│        │                                                                    │ src=&quot;https://www.googletagmanager.com/                                         │
+│ <span class="r7">MEDIUM</span> │ Bitcoin address published                                          │ 1PNzsKuAbjzFX12wNenESW5bVaCnSc5Noa   «&lt;footer&gt;© 2026 Northwind Courier. All    │
+│        │                                                                    │ rights reserve                                                                 │
+│ <span class="r7">MEDIUM</span> │ Exact software version disclosed <span class="r2">(no CVE match)</span>                    │ Server: nginx/1.27.5                                                           │
+│ <span class="r8">INFO  </span> │ Services appear to share an operator                               │ Likely the same operator as: svc-apache-leaky <span class="r2">(+2 lines)</span>                       │
+╰────────┴────────────────────────────────────────────────────────────────────┴────────────────────────────────────────────────────────────────────────────────╯
+
+<span class="r9">svc-hardened shows no confirmed information disclosure.</span>
+<span class="r4">svc-hardened  </span><span class="r3">exposure 0/100  [Clean]</span>                                                                                                                           
+╭──────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────────────╮
+│<span class="r4"> Sev              </span>│<span class="r4"> Finding                                                                                     </span>│<span class="r4"> Evidence                                    </span>│
+├──────────────────┼─────────────────────────────────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────┤
+│ <span class="r8">INFO            </span> │ Server product name disclosed                                                               │ Server: nginx                               │
+╰──────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────┴─────────────────────────────────────────────╯
+<span class="r4">executive summary</span> <span class="r5">──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────</span>
+3 service(s) were assessed; 2 disclosed information above Info level and 1 showed none. The highest-exposure service is svc-nginx-leaky (score 70/100, 
+Critical). 2 of the assessed services appear to share an operator (svc-apache-leaky, svc-nginx-leaky).
+<span class="r4">operator correlation</span> <span class="r5">───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────</span>
+<span class="r10">╭────────────────────────────────────────────────────────────────── likely the same operator ──────────────────────────────────────────────────────────────────╮</span>
+<span class="r10">│</span> <span class="r4">svc-apache-leaky ⟷ svc-nginx-leaky</span>                                                                                                                           <span class="r10">│</span>
+<span class="r10">│</span> shared favicon hash: 264287319                                                                                                                               <span class="r10">│</span>
+<span class="r10">│</span> page source 98% similar (threshold 90%)                                                                                                                      <span class="r10">│</span>
+<span class="r10">╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯</span>
+<span class="r4">summary</span> <span class="r5">────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────</span>
+                                                                         
+ <span class="r4"> Service          </span> <span class="r4"> State   </span> <span class="r4">          Score </span> <span class="r4"> Crit </span> <span class="r4"> High </span> <span class="r4"> Med </span> <span class="r4"> Low </span> 
+ ─────────────────────────────────────────────────────────────────────── 
+  svc-apache-leaky   scanned   <span class="r7">       35 ████</span>      0      1     1     0  
+  svc-nginx-leaky    scanned   <span class="r1">    70 ███████</span>      0      2     2     0  
+  svc-hardened       scanned   <span class="r3">             0</span>      0      0     0     0  
+                                                                         
+<span class="r4">fix &amp; re-scan</span> <span class="r5">──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────</span>
+<span class="r4">svc-apache-leaky</span>  100 <span class="r3">↓</span> <span class="r4">35</span>
+   <span class="r3">✓ resolved</span>  Exposed .git repository
+   <span class="r3">✓ resolved</span>  Public IP address leaked on status page
+   <span class="r3">✓ resolved</span>  Real hostname leaked on status page
+   <span class="r3">✓ resolved</span>  Virtual host name on status page
+   <span class="r3">✓ resolved</span>  Server status page exposed
+   <span class="r3">✓ resolved</span>  Virtual host name on status page
+   <span class="r3">✓ resolved</span>  Private/loopback address on status page
+   <span class="r3">✓ resolved</span>  Private/loopback address on status page
+   <span class="r3">✓ resolved</span>  Private/loopback address on status page
+<span class="r4">svc-nginx-leaky</span>  100 <span class="r3">↓</span> <span class="r4">70</span>
+   <span class="r3">✓ resolved</span>  Exposed .env file with configuration secrets
+   <span class="r3">✓ resolved</span>  Server status page exposed
+<span class="r4">svc-hardened</span>  0 → <span class="r4">0</span>
+  <span class="r2">history (4 run(s)):</span> █▃█▃  100 -&gt; 35 -&gt; 100 -&gt; 35
+  <span class="r2">history (4 run(s)):</span> █▆█▆  100 -&gt; 70 -&gt; 100 -&gt; 70
+  <span class="r2">history (4 run(s)):</span> ▁▁▁▁  0 -&gt; 0 -&gt; 0 -&gt; 0
+
+<span class="r3">✓</span> wrote <span class="r4">after.json</span> and <span class="r4">after.html</span>
+</code></pre>
+<script>window.addEventListener('load',function(){document.documentElement.setAttribute('data-h',document.documentElement.scrollHeight)})</script></body>
+</html>

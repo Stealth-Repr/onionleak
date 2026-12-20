@@ -1,0 +1,20 @@
+<section id="problem" data-transition="fade">
+<div class="presenter"><div class="who">Umar Farooq</div>PRESENTER</div>
+<div class="eyebrow"><span class="dot"></span>Part 2 &middot; Umar Farooq</div>
+<h2>Tor hides the server.<br>Small mistakes undo that.</h2>
+<div class="cards grid2" style="margin-top:56px;align-items:stretch">
+<div class="card">
+<p style="font-size:29px;color:var(--ink)">A status page listing the real IP. The same analytics ID as the operator's clearnet site. Version banners. An exposed <b class="mono" style="font-size:26px">.git</b> folder. GPS metadata left in a photo.</p>
+<p style="margin-top:24px">Any one of these can unmask who runs a hidden service &mdash; a journalist's mirror, a SecureDrop instance, a privacy provider.</p>
+</div>
+<div class="card" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center">
+<div class="stat accent">14,993</div>
+<div class="stat-label">onion sites scanned (Jin et al., 2024)</div>
+<hr class="rule" style="width:100%;margin:28px 0">
+<div class="stat good" style="font-size:72px">664 <span style="font-size:28px;color:var(--muted-dark);font-family:'IBM Plex Sans',sans-serif">tracking codes</span></div>
+<div class="stat good" style="font-size:72px;margin-top:10px">497 <span style="font-size:28px;color:var(--muted-dark);font-family:'IBM Plex Sans',sans-serif">status pages open</span></div>
+</div>
+</div>
+<div class="footer"><span>OnionLeak &middot; Part 2 Umar Farooq</span><span>6 / 15</span></div>
+<aside>Thanks, Rubas. Now that you've seen how OnionLeak is built, I want to step back to why it's needed in the first place. The core idea: Tor hides a server's IP, but misconfiguration leaks it anyway. Jin et al.'s 2024 forensic study scanned almost 15,000 reachable onion sites and found exactly these kinds of leaks at scale — tracking codes on 664 sites, open status pages on 497. These two leaks alone linked sites back to clearnet domains, hosting companies, and real IPs. That's the risk we're addressing.</aside>
+</section>

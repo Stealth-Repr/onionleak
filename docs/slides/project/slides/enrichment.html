@@ -1,0 +1,16 @@
+<section id="enrichment" data-transition="fade">
+<div class="presenter"><div class="who">Awad Ahmed</div>PRESENTER</div>
+<div class="eyebrow"><span class="dot"></span>Part 3 &middot; Awad Ahmed</div>
+<h2>Beyond detection: four new capabilities</h2>
+<div style="display:flex;gap:44px;margin-top:40px;align-items:flex-start">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<div class="card fragment" style="padding:24px 28px"><h3 style="font-size:23px;margin:0 0 8px">CVE mapping</h3><p style="font-size:19px">Disclosed versions are checked live against the NVD. Apache 2.4.58 matched <span class="mono" style="font-size:17px">CVE-2023-43622</span> &mdash; a real, current CVE.</p></div>
+<div class="card fragment" style="padding:24px 28px"><h3 style="font-size:23px;margin:0 0 8px">Favicon correlation</h3><p style="font-size:19px">MurmurHash3 favicon fingerprinting &mdash; the same convention Shodan and Censys use &mdash; reimplemented in pure Python.</p></div>
+<div class="card fragment" style="padding:24px 28px"><h3 style="font-size:23px;margin:0 0 8px">Generated narrative</h3><p style="font-size:19px">A plain-English summary per service and for the whole scan, built only from real finding data &mdash; never invented.</p></div>
+<div class="card fragment" style="padding:24px 28px"><h3 style="font-size:23px;margin:0 0 8px">Score trend</h3><p style="font-size:19px">An opt-in, append-only ledger tracks exposure score across repeated scans, rendered as a sparkline.</p></div>
+</div>
+<img class="shot" src="/_blob/8eff2bd1c8058677dd5e1beb8448e3b8" alt="The CVE lookup table, favicon-hash correlation, generated narrative and score trend from a real scan" style="width:800px;height:630px;object-fit:contain;background:#11131f;flex-shrink:0">
+</div>
+<div class="footer"><span>OnionLeak &middot; Part 3 Awad Ahmed</span><span>13 / 15</span></div>
+<aside>We didn't stop at detection — we wanted the tool to feel like something production-grade. Four additions beyond the original proposal: live CVE lookup against the real NVD database, favicon-hash correlation matching the Shodan/Censys convention, a generated plain-English narrative so a non-technical reader understands the report, and a score-trend ledger so repeated scans show whether a service is getting better or worse over time. Everything on this slide is real data from this run — the CVE id, the favicon hash, the narrative text.</aside>
+</section>

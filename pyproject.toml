@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "onionleak"
+version = "1.0.0"
+description = "Information-disclosure and attack-surface scanner for Tor v3 onion services"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+  "requests>=2.31",
+  "PySocks>=1.7.1",
+  "beautifulsoup4>=4.12",
+  "Pillow>=10.0",
+  "exifread>=3.0",
+  "rich>=13.0",
+  "Jinja2>=3.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "piexif>=1.1", "python-pptx>=1.0"]
+
+[project.scripts]
+onionleak = "onionleak.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["onionleak*"]
+
+[tool.setuptools.package-data]
+"onionleak.report" = ["template.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
