@@ -183,7 +183,6 @@ figcaption{font-size:8.8pt;color:#555;margin-top:3pt}
 <h1>Onion<span>Leak</span></h1>
 <div style="font-size:14pt">An information-disclosure and attack-surface scanner for Tor onion services</div>
 <p class="sub">CY-443 Penetration Testing, Fall 2026 · Cyber Security, Air University Islamabad<br>
-Project track: Option B (own proposal)<br>
 Student: {{ student }}{% if team %} · Team: {{ team }}{% endif %}<br>Report date: {{ date }}</p>
 </div>
 
